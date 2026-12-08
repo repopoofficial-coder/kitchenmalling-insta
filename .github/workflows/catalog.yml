@@ -10,11 +10,12 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: insta-state
+  group: catalog
   cancel-in-progress: false
 jobs:
   catalog:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

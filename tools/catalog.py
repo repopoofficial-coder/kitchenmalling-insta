@@ -94,16 +94,23 @@ def contact_sheet(no):
     import io
     from PIL import Image, ImageDraw
     d = product_images(no)
-    items = [("i", k, u) for k, u in enumerate(d["main"])] + [("d", k, u) for k, u in enumerate(d["detail"][:30])]
+    items = [("i", k, u) for k, u in enumerate(d["main"])] + [("d", k, u) for k, u in enumerate(d["detail"][:18])]
     w, cols = 260, 6
     rows = (len(items) + cols - 1) // cols or 1
     sheet = Image.new("RGB", (cols * w, rows * w), "#222")
     dr = ImageDraw.Draw(sheet)
-    for n, (kind, k, u) in enumerate(items):
+    from concurrent.futures import ThreadPoolExecutor
+
+    def load(u):
         try:
             req = urllib.request.Request(u, headers=UA)
-            im = Image.open(io.BytesIO(urllib.request.urlopen(req, timeout=40).read())).convert("RGB")
+            return Image.open(io.BytesIO(urllib.request.urlopen(req, timeout=20).read())).convert("RGB")
         except Exception:  # noqa: BLE001
+            return None
+    with ThreadPoolExecutor(8) as ex:
+        imgs = list(ex.map(load, [u for _, _, u in items]))
+    for n, ((kind, k, u), im) in enumerate(zip(items, imgs)):
+        if im is None:
             continue
         r = max(w / im.width, w / im.height)
         im = im.resize((max(w, int(im.width * r)), max(w, int(im.height * r))))
@@ -120,7 +127,7 @@ if __name__ == "__main__":
     if len(sys.argv) > 1:
         for a in sys.argv[1:]:
             d = product_images(int(a), refresh=True)
-            print(a, len(d["main"]), len(d["detail"]))
+            print(a, len(d["main"]), len(d["detail"]), flush=True)
             contact_sheet(int(a))
     else:
         build_catalog()
