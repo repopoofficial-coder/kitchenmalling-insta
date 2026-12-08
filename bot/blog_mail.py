@@ -147,7 +147,8 @@ def main():
     for pid in ids:
         msg, title, n = build_message(pid)
         send(msg)
-        state["posts"].setdefault(pid, {})["blog_mailed"] = now_kst().isoformat()
+        if len(sys.argv) == 1:  # 정기 발송만 기록 (수동 테스트는 기록 안 함)
+            state["posts"].setdefault(pid, {})["blog_mailed"] = now_kst().isoformat()
         print("mailed", pid, n, "photos")
         if env("TG_CHAT_ID"):
             tg_send(f"📝 네이버 블로그 글을 메일로 보냈어요 ({env('MAIL_TO')})\n「{title}」 사진 {n}장")

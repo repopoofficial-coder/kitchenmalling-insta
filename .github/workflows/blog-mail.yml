@@ -1,0 +1,22 @@
+name: 블로그 메일 보내기 (수동/테스트)
+on:
+  workflow_dispatch:
+    inputs:
+      post_id:
+        description: "게시물 ID (예: 2026-12-09_salim-stainless-pot)"
+        required: true
+jobs:
+  mail:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pillow jinja2 playwright
+      - env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID || vars.TG_CHAT_ID }}
+          MAIL_USER: ${{ secrets.MAIL_USER }}
+          MAIL_PASS: ${{ secrets.MAIL_PASS }}
+          MAIL_TO: ${{ secrets.MAIL_TO || vars.MAIL_TO }}
+        run: python bot/blog_mail.py ${{ github.event.inputs.post_id }}
