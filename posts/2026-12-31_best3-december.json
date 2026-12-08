@@ -1,0 +1,92 @@
+{
+  "id": "2026-12-31_best3-december",
+  "series": "N월의 유용한 키친몰링",
+  "category": "월간 베스트3",
+  "publish_at": "2026-12-31T19:00:00+09:00",
+  "products": [
+    {
+      "name": "파밍스 마켓 레터링 손잡이 스프볼 머그컵 320ml",
+      "url": "https://www.kitchenmalling.com/product/detail.html?product_no=2887"
+    },
+    {
+      "name": "이든 백자 3인 다기세트 5p",
+      "url": "https://www.kitchenmalling.com/product/detail.html?product_no=1461"
+    },
+    {
+      "name": "셰프와인 프로방스 IH 인덕션 냄비",
+      "url": "https://www.kitchenmalling.com/product/detail.html?product_no=2511"
+    }
+  ],
+  "slides": [
+    {
+      "type": "month_cover",
+      "month": 12,
+      "image": {
+        "src": "../assets/products/farmings_table.jpg"
+      },
+      "sub": "이번 달 가장 많이 사랑받은\n키친몰링 베스트 3",
+      "tags": [
+        "홈카페",
+        "다기",
+        "겨울집밥"
+      ]
+    },
+    {
+      "type": "month_item",
+      "num": 1,
+      "price": "11,200원",
+      "name": "파밍스 마켓\n레터링 스프볼 머그",
+      "image": {
+        "src": "../assets/products/farmings_soup_mug.jpg"
+      },
+      "image2": {
+        "src": "../assets/products/farmings_table.jpg"
+      },
+      "body": "손잡이 달린 **스프볼**이라 수프·시리얼·디저트 다 OK\n추운 날 아침 수프 한 그릇 담기 딱 좋아요 🥣\n빈티지한 레터링이 **감성 포인트**!"
+    },
+    {
+      "type": "month_item",
+      "num": 2,
+      "price": "69,500원",
+      "name": "이든 백자\n3인 다기세트",
+      "image": {
+        "src": "../assets/products/eden_dagi_main.jpg"
+      },
+      "image2": {
+        "src": "../assets/products/eden_dagi_table.jpg"
+      },
+      "body": "차호·숙우·찻잔 3개 **5피스 구성**\n연말 선물로 가장 많이 찾아주신 제품이에요 🎁\n순백자라 어떤 차를 담아도 예뻐요"
+    },
+    {
+      "type": "month_item",
+      "num": 3,
+      "price": "38,200원~",
+      "name": "셰프와인 프로방스\nIH 인덕션 냄비",
+      "image": {
+        "src": "../assets/products/provence_pot_set.jpg"
+      },
+      "image2": {
+        "src": "../assets/products/provence_pot_set.jpg",
+        "pos": "78% 55%"
+      },
+      "body": "**인덕션 겸용**에 파스텔 그린 컬러\n전골 끓이고 그대로 식탁에 올려도 예뻐요\n우드 손잡이로 **겨울 집밥 분위기** 완성 ✨"
+    },
+    {
+      "type": "month_close",
+      "image": {
+        "src": "../assets/products/crunch_mug.jpg"
+      },
+      "title": "월간 키친몰링을\n마치며",
+      "body": "올해 마지막 베스트, 다들 마음에 드셨나요?\n이번 달 소개한 제품들은 **댓글에 '쿠폰'** 남겨주시면\n할인 쿠폰 링크를 보내드릴게요~\n\n내년에도 키친몰링과 즐거운 요리 해요 🤗"
+    },
+    {
+      "type": "cta",
+      "image": {
+        "src": "../assets/cta_ocean.png"
+      }
+    }
+  ],
+  "caption": "12월의 유용한 키친몰링 🎄\n이번 달 가장 많이 사랑받은 베스트 3!\n\n01 파밍스 마켓 레터링 스프볼 머그\n02 이든 백자 3인 다기세트\n03 셰프와인 프로방스 IH 인덕션 냄비\n\n💬 댓글에 '쿠폰' 남겨주시면 할인 쿠폰 링크 보내드려요\n\n#키친몰링 #월간키친몰링 #이달의베스트 #주방용품추천 #홈카페 #다기세트 #인덕션냄비 #겨울집밥",
+  "draft": true,
+  "note": "견본: 실제 12월 판매 순위로 교체 후 draft 해제"
+}

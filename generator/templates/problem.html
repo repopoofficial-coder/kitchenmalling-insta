@@ -1,0 +1,13 @@
+<html><head><meta charset="utf-8"><style>{{ css }}
+.wrap{position:absolute;left:150px;top:200px;right:120px}
+h1{font-size:68px;font-weight:900;line-height:1.25;letter-spacing:-0.04em;margin-bottom:56px}
+p{font-size:31px;line-height:1.65;color:#d9d2cf;font-weight:300}
+p b{color:#fff;font-weight:700}
+.mas{position:absolute;right:90px;bottom:160px;width:330px;height:330px}
+.handle{color:#fff;font-weight:500}
+</style></head><body class="dark">
+<div class="wrap">{% with color='#fff', dot='#3B3332' %}{% include '_bubble.html' %}{% endwith %}
+<h1>{{ s.title|rich }}</h1><p>{{ s.body|rich }}</p></div>
+{% if s.mascot %}<div class="mas sticker">{{ mascot(s.mascot, s.expr or 'shock', 330) }}</div>{% endif %}
+<div class="handle">@kitchen.malling</div>
+</body></html>

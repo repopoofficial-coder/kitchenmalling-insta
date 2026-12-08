@@ -1,0 +1,91 @@
+{
+  "id": "2027-01-12_formula-cup",
+  "series": "그릇 구매 공식",
+  "category": "고르는 법",
+  "publish_at": "2027-01-12T19:00:00+09:00",
+  "products": [
+    {
+      "name": "노리 스트라이프 내열유리 컵",
+      "url": "https://www.kitchenmalling.com/product/detail.html?product_no=2969"
+    },
+    {
+      "name": "크런치 홈카페 점박이 머그컵 300ml",
+      "url": "https://www.kitchenmalling.com/product/detail.html?product_no=2550"
+    },
+    {
+      "name": "빈티지 레시피 시리얼 머그 485ml",
+      "url": "https://www.kitchenmalling.com/product/detail.html?product_no=2239"
+    }
+  ],
+  "slides": [
+    {
+      "type": "formula_cover",
+      "image": {
+        "src": "../assets/products/nori_glass.jpg"
+      },
+      "l1": "컵을",
+      "l2": "고민 중인",
+      "l3": "여러분에게",
+      "sub": "머그? 유리컵? 뭐부터 사야 할지 모를 때\n키친몰링의 주관적 그릇구매공식 vol.3"
+    },
+    {
+      "type": "formula_title",
+      "title": "그릇 구매 공식 vol.3",
+      "sub": "머그, 유리컵, 시리얼 머그? 무슨 컵 살까?",
+      "question": "컵, 뭐부터 사는 건데?",
+      "body": "그릇은 다 샀는데 컵에서 막히는 분들 많아요\n\n'머그 하나면 되지 않나?'\n\n매일 쓰는 만큼 잘 고르면 만족도 최고!\n에디터의 경험을 바탕으로 정리했습니다."
+    },
+    {
+      "type": "formula_q",
+      "num": 1,
+      "title": "뭐 마셔요?",
+      "image": {
+        "src": "../assets/products/crunch_mug.jpg"
+      },
+      "image2": {
+        "src": "../assets/products/nori_glass.jpg"
+      },
+      "body": "제일 먼저 **주로 마시는 음료**를 생각해요\n뜨거운 커피·차를 자주 마시면 **도자기 머그**,\n아이스 음료를 즐기면 **내열유리컵**을 추천해요\n\n둘 다 마신다면? 내열유리컵은 뜨거운 음료도 OK!"
+    },
+    {
+      "type": "formula_q",
+      "num": 2,
+      "title": "얼마나 마셔요?",
+      "image": {
+        "src": "../assets/products/vintage_cereal_mug.jpg"
+      },
+      "image2": {
+        "src": "../assets/products/farmings_soup_mug.jpg"
+      },
+      "body": "용량도 중요해요!\n**300ml 안팎**이면 커피 한 잔에 딱 맞고\n시리얼·요거트까지 담고 싶다면 **480ml 이상**이 편해요\n\n__커피 300ml / 라떼·차 350ml / 시리얼 480ml+__"
+    },
+    {
+      "type": "formula_q",
+      "num": 3,
+      "title": "몇 개 사요?",
+      "image": {
+        "src": "../assets/products/crunch_mug.jpg",
+        "pos": "center 70%"
+      },
+      "image2": {
+        "src": "../assets/products/farmings_soup_mug.jpg"
+      },
+      "body": "컵은 **거주 인원 x2**를 추천해요\n설거지 미루는 날도 있고 손님 오면 금방 부족하거든요 😂\n\n같은 디자인으로 맞추기보다 **컬러만 다르게** 고르면\n각자 컵 구분도 되고 훨씬 예뻐요"
+    },
+    {
+      "type": "formula_end",
+      "image": {
+        "src": "../assets/products/nori_glass.jpg"
+      },
+      "title": "축하합니다!\n컵 고르기까지 마무리했어요",
+      "body": "저는 그릇이든 컵이든 **처음엔 간단하게** 사시라고 추천드려요\n쓰다 보면 내 취향이 보이거든요 😊\n\n다음에는 '컵 얼룩 없이 관리하는 법'으로 찾아뵐게요!"
+    },
+    {
+      "type": "cta",
+      "image": {
+        "src": "../assets/cta_ocean.png"
+      }
+    }
+  ],
+  "caption": "컵, 뭐부터 사야 할지 고민이라면? ☕\n키친몰링의 주관적 그릇 구매 공식 vol.3\n\n1️⃣ 뭐 마셔요? → 뜨거운 음료는 머그, 아이스는 내열유리컵\n2️⃣ 얼마나 마셔요? → 커피 300ml / 시리얼 480ml+\n3️⃣ 몇 개 사요? → 거주 인원 x2\n\n📌 저장해두고 컵 살 때 꺼내보세요\n\n#키친몰링 #그릇구매공식 #머그컵 #내열유리컵 #홈카페 #신혼살림 #자취템 #주방용품추천"
+}

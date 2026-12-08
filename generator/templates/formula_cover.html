@@ -1,0 +1,13 @@
+<html><head><meta charset="utf-8"><style>{{ css }}
+.bg{position:absolute;inset:0}.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(25,22,21,.78) 0,rgba(25,22,21,.35) 75%)}
+.t{position:absolute;left:96px;top:520px;color:#fff;font-size:116px;font-weight:900;line-height:1.12;letter-spacing:-0.06em}
+.t .pk{color:#F2B8A8}
+.sub{position:absolute;left:100px;top:960px;color:#ddd;font-size:30px;line-height:1.5}
+.hd{position:absolute;left:100px;right:110px;top:1135px;display:flex;align-items:center;gap:20px;color:#fff;font-size:26px;font-weight:700}
+.hd i{flex:1;height:2px;background:#F2B8A8}
+</style></head><body class="dark">
+<div class="bg">{{ image(s.image) }}</div>
+<div class="t">{{ s.l1 }}<br><span class="pk">{{ s.l2 }}</span><br>{{ s.l3 }}</div>
+<div class="sub">{{ s.sub|rich }}</div>
+<div class="hd">@kitchen.malling<i></i></div>
+</body></html>

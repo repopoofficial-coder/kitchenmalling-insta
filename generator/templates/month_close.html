@@ -1,0 +1,14 @@
+<html><head><meta charset="utf-8"><style>{{ css }}
+.bg{position:absolute;inset:0}.bg::after{content:"";position:absolute;inset:0;background:rgba(30,26,25,.62)}
+.mas{position:absolute;right:90px;top:130px;width:300px;height:300px}
+h1{position:absolute;left:110px;top:560px;color:#fff;font-size:84px;font-weight:900;line-height:1.18;letter-spacing:-0.05em}
+p{position:absolute;left:115px;right:110px;top:800px;color:#e4dedb;font-size:31px;line-height:1.65}
+p b{color:#fff;text-decoration:underline;text-underline-offset:6px}
+.line{position:absolute;left:115px;right:110px;top:1150px;height:3px;background:#E6E1DA}
+.handle{color:#fff;font-weight:500}
+</style></head><body class="dark">
+<div class="bg">{{ image(s.image) }}</div>
+<div class="mas sticker">{{ mascot(s.mascot or 'pot', s.expr or 'happy', 300) }}</div>
+<h1>{{ s.title|rich }}</h1><p>{{ s.body|rich }}</p><div class="line"></div>
+<div class="handle">@kitchen.malling</div>
+</body></html>

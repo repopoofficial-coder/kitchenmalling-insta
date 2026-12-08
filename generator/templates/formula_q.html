@@ -1,0 +1,19 @@
+<html><head><meta charset="utf-8"><style>{{ css }}
+body{background:#FCFBF9}
+.bar{position:absolute;left:0;right:0;top:0;height:12px;background:#F2B8A8}
+h1{position:absolute;left:84px;right:84px;top:110px;font-size:92px;font-weight:900;letter-spacing:-0.06em}
+p{position:absolute;left:88px;right:84px;top:270px;font-size:31px;line-height:1.65;color:#555}
+p b{color:#111;font-weight:800}
+p u{text-underline-offset:6px;font-weight:700;color:#111}
+.a{position:absolute;left:200px;right:130px;top:{{ s.img_top or 640 }}px;bottom:150px;overflow:hidden}
+.b{position:absolute;left:84px;width:200px;top:{{ (s.img_top or 640) + 60 }}px;height:250px;overflow:hidden;border:8px solid #FCFBF9}
+.c2{position:absolute;right:0;width:150px;bottom:220px;height:260px;overflow:hidden}
+</style></head><body>
+<div class="bar"></div>
+<h1>{{ s.num }}. {{ s.title }}</h1>
+<p>{{ s.body|rich }}</p>
+<div class="a">{{ image(s.image) }}</div>
+{% if s.image2 %}<div class="b">{{ image(s.image2) }}</div>{% endif %}
+{% if s.image3 %}<div class="c2">{{ image(s.image3) }}</div>{% endif %}
+<div class="handle">@kitchen.malling</div>
+</body></html>

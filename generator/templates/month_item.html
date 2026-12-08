@@ -1,0 +1,19 @@
+<html><head><meta charset="utf-8"><style>{{ css }}
+.top{position:absolute;left:84px;top:110px;display:flex;align-items:center;gap:22px}
+.num{background:#111;color:#fff;font-size:38px;font-weight:900;padding:10px 38px;border-radius:44px}
+.price{font-size:38px;font-weight:700}
+h1{position:absolute;left:84px;right:84px;top:210px;font-size:84px;font-weight:900;line-height:1.12;letter-spacing:-0.055em}
+.main{position:absolute;left:84px;top:450px;width:560px;height:520px;overflow:hidden;border-radius:6px}
+.sub{position:absolute;right:84px;top:520px;width:330px;height:380px;overflow:hidden;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.main img{object-position:{{ s.pos or 'center' }}}
+p{position:absolute;left:84px;right:84px;top:1020px;font-size:31px;line-height:1.6;color:#444}
+p b{color:#111;font-weight:800}
+.handle{color:#3B3332}
+</style></head><body class="beige">
+<div class="top"><span class="num">{{ '%02d' % s.num }}</span><span class="price">가격 : {{ s.price }}</span></div>
+<h1>{{ s.name|rich }}</h1>
+<div class="main">{{ image(s.image) }}</div>
+{% if s.image2 %}<div class="sub">{{ image(s.image2) }}</div>{% endif %}
+<p>{{ s.body|rich }}</p>
+<div class="handle">@kitchen.malling</div>
+</body></html>

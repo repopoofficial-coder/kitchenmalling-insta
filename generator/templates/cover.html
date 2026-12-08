@@ -1,0 +1,20 @@
+<html><head><meta charset="utf-8"><style>{{ css }}
+body{background:radial-gradient(circle at 45% 32%,#5A4E4B 0,#2E2725 70%)}
+.bgimg{position:absolute;inset:0}
+.bgimg::after{content:"";position:absolute;inset:0;background:rgba(20,15,14,{{ s.dim or 0.45 }})}
+.mas{position:absolute;left:{{ s.mascot_x or 200 }}px;top:{{ s.mascot_y or 175 }}px;width:500px;height:500px}
+.mas svg{width:100%;height:100%}
+.label{position:absolute;left:96px;top:118px;font-size:32px;font-weight:700;color:#fff}
+.frame{position:absolute;left:0;top:0}
+.txt{position:absolute;right:150px;bottom:330px;text-align:right;color:#fff}
+.sub{font-size:34px;font-weight:400;line-height:1.35;margin-bottom:22px;opacity:.95}
+.head{font-size:90px;font-weight:900;line-height:1.16;letter-spacing:-0.045em}
+.handle{color:#fff;font-weight:500;bottom:150px}
+</style></head><body>
+{% if s.image %}<div class="bgimg">{{ image(s.image) }}</div>{% endif %}
+{% if s.mascot %}<div class="mas sticker">{{ mascot(s.mascot, s.expr or "cry", 560) }}</div>{% endif %}
+<svg class="frame" width="1080" height="1350"><path d="M100 450 V200 H980 V1100 H100 V900" stroke="#fff" stroke-width="7" fill="none"/></svg>
+<div class="label">{{ s.label }}</div>
+<div class="txt"><div class="sub">{{ s.sub|rich }}</div><div class="head">{{ s.head|rich }}</div></div>
+<div class="handle">@kitchen.malling</div>
+</body></html>

@@ -1,0 +1,18 @@
+<html><head><meta charset="utf-8"><style>{{ css }}
+.mas{position:absolute;left:50%;top:230px;transform:translateX(-50%);width:440px;height:440px}
+.q{position:absolute;left:0;right:0;top:720px;text-align:center;font-size:38px;line-height:1.5;color:#fff;font-weight:500}
+.card{position:absolute;left:140px;right:140px;top:880px;height:170px;background:#fff;border-radius:85px;display:flex;align-items:center;padding:0 46px;gap:26px;color:#111}
+.logo{width:104px;height:104px;border-radius:50%;border:2px solid #e6e1da;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff}
+.logo svg{width:92px;height:92px}
+.nm{flex:1}.nm b{font-size:30px;font-weight:800;display:block}.nm span{font-size:24px;color:#888}
+.btn{background:#4A5CF0;color:#fff;font-size:28px;font-weight:700;padding:16px 34px;border-radius:14px}
+.handle{color:#fff;font-weight:500}
+.full{position:absolute;inset:0}
+</style></head><body class="dark">
+{% if s.image %}<div class="full">{{ image(s.image) }}</div>{% else %}
+<div class="mas sticker">{{ mascot(s.mascot or 'pot', 'happy', 440) }}</div>
+<div class="q">더 많은 주방 이야기가 궁금하다면?<br>지금 바로 팔로우👇</div>
+<div class="card"><div class="logo">{{ mascot(s.mascot or 'pot', 'happy', 92) }}</div>
+<div class="nm"><b>키친몰링 | 요리 초보의 주방</b><span>@kitchen.malling</span></div><div class="btn">팔로우</div></div>
+<div class="handle">@kitchen.malling</div>{% endif %}
+</body></html>

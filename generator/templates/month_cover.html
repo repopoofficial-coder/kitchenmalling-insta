@@ -1,0 +1,20 @@
+<html><head><meta charset="utf-8"><style>{{ css }}
+.bg{position:absolute;inset:0}.bg::after{content:"";position:absolute;inset:0;background:rgba(30,26,25,.55)}
+.logo{position:absolute;top:70px;left:0;right:0;text-align:center;color:#fff;font-size:46px;font-weight:500;letter-spacing:.02em}
+.logo small{display:block;font-size:22px;opacity:.85;margin-top:4px;letter-spacing:0}
+.t{position:absolute;left:110px;top:430px;color:#fff;line-height:1.08;letter-spacing:-0.05em}
+.t .a{font-size:118px;font-weight:900}.t .b{font-size:118px;font-weight:200}
+.sub{position:absolute;left:115px;top:880px;color:#eee;font-size:32px;line-height:1.5}
+.line{position:absolute;left:115px;right:115px;top:1010px;height:2px;background:rgba(255,255,255,.6)}
+.tags{position:absolute;left:115px;top:1060px;display:flex;gap:18px}
+.tags span{font-size:32px;font-weight:700;padding:14px 32px;border-radius:44px;border:2px solid #fff;color:#fff}
+.tags span:first-child{background:#111;border-color:#111}.tags span:last-child{background:#E6E1DA;color:#111;border-color:#E6E1DA}
+.handle{color:#fff;font-weight:500}
+</style></head><body class="dark">
+<div class="bg">{{ image(s.image) }}</div>
+<div class="logo">kitchen malling<small>요리 초보의 주방</small></div>
+<div class="t"><div class="a">{{ s.month }}월의</div><div class="b">유용한</div><div class="a">키친몰링</div></div>
+<div class="sub">{{ s.sub|rich }}</div><div class="line"></div>
+<div class="tags">{% for t in s.tags %}<span>#{{ t }}</span>{% endfor %}</div>
+<div class="handle">@kitchen.malling</div>
+</body></html>

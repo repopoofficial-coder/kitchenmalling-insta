@@ -1,0 +1,16 @@
+<html><head><meta charset="utf-8"><style>{{ css }}
+body{background:#FCFBF9}
+.bar{position:absolute;left:0;right:0;top:0;height:12px;background:#F2B8A8}
+.box{position:absolute;left:84px;right:84px;top:70px;height:280px;background:#FCF5A5;text-align:center;padding-top:70px}
+.box h2{font-size:84px;font-weight:900;letter-spacing:-0.05em}
+.box div{font-size:30px;color:#555;margin-top:14px}
+.c{position:absolute;left:0;right:0;top:450px;text-align:center}
+.c svg{margin:0 auto 20px}
+.c h1{font-size:76px;font-weight:900;letter-spacing:-0.05em;margin-bottom:80px}
+.c p{font-size:34px;line-height:1.7;color:#555}
+</style></head><body>
+<div class="bar"></div>
+<div class="box"><h2>{{ s.title }}</h2><div>{{ s.sub }}</div></div>
+<div class="c">{% with color='#222', dot='#fff' %}{% include '_bubble.html' %}{% endwith %}<h1>{{ s.question }}</h1><p>{{ s.body|rich }}</p></div>
+<div class="handle">@kitchen.malling</div>
+</body></html>

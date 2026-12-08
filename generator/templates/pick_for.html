@@ -1,0 +1,15 @@
+<html><head><meta charset="utf-8"><style>{{ css }}
+.wrap{position:absolute;left:84px;right:84px;top:150px}
+h1{font-size:72px;font-weight:900;letter-spacing:-0.05em;line-height:1.15;margin-bottom:44px}
+ul{list-style:none}
+li{display:flex;gap:22px;align-items:flex-start;font-size:36px;line-height:1.45;color:#333;padding:22px 0;border-bottom:2px dashed #d6cfc5}
+li i{flex:none;width:46px;height:46px;border-radius:50%;background:#3B3332;color:#fff;font-style:normal;font-size:28px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:4px}
+li b{color:#111;font-weight:800}
+.img{position:absolute;left:84px;right:84px;bottom:150px;height:400px;overflow:hidden;border:3px solid #3B3332}
+.img img{object-position:{{ s.image_pos or 'center' }}}
+</style></head><body class="light">
+<div class="wrap">{% with color='#222', dot='#fff' %}{% include '_bubble.html' %}{% endwith %}
+<h1>{{ s.title|rich }}</h1><ul>{% for it in s['items'] %}<li><i>✓</i><span>{{ it|rich }}</span></li>{% endfor %}</ul></div>
+{% if s.image %}<div class="img">{{ image(s.image) }}</div>{% endif %}
+<div class="handle">@kitchen.malling</div>
+</body></html>

@@ -1,0 +1,16 @@
+<html><head><meta charset="utf-8"><style>{{ css }}
+.mas{position:absolute;right:90px;top:90px;width:380px;height:380px;background:#EDE7DD;border:3px solid #3B3332;border-radius:28px}
+.mas svg{width:100%;height:100%}
+.say{position:absolute;right:400px;top:120px;background:#fff;border:3px solid #3B3332;border-radius:28px;padding:22px 30px;font-size:30px;font-weight:700;line-height:1.35;max-width:440px}
+.wrap{position:absolute;left:150px;right:110px;top:560px}
+h1{font-size:72px;font-weight:900;line-height:1.2;letter-spacing:-0.05em;margin-bottom:40px}
+p{font-size:31px;line-height:1.7;color:#444}
+p b{color:#111;font-weight:800}
+.end{margin-top:34px}
+</style></head><body class="light">
+<div class="mas">{{ mascot(s.mascot or 'pot', s.expr or 'cool', 380) }}</div>
+{% if s.say %}<div class="say">{{ s.say|rich }}</div>{% endif %}
+<div class="wrap"><h1>{{ s.title|rich }}</h1><p>{{ s.body|rich }}</p>
+<p class="end">그럼 오늘도 다같이 즐겁게 요리 해봐요🤗</p></div>
+<div class="handle">@kitchen.malling</div>
+</body></html>

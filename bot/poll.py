@@ -1,0 +1,99 @@
+"""10분마다 실행: 텔레그램 버튼/메시지를 확인해 승인 시 인스타그램에 게시한다.
+
+명령어 (봇에게 입력)
+  /start   채팅 ID 확인
+  /next    앞으로 7일 게시 예정 목록
+  /send <id>  해당 게시물 미리보기 다시 받기
+"""
+from datetime import timedelta
+
+from common import (FEEDBACK, all_posts, env, ig_publish_carousel, load_post, load_state, now_kst,
+                    post_caption, post_images, save_state, tg, tg_send)
+
+
+def handle_callback(cb, state):
+    chat_id = str(cb["message"]["chat"]["id"])
+    tg("answerCallbackQuery", callback_query_id=cb["id"])
+    if chat_id != str(env("TG_CHAT_ID")):
+        return
+    action, pid = cb["data"].split(":", 1)
+    ps = state["posts"].setdefault(pid, {})
+    if action == "ok":
+        if ps.get("status") == "published":
+            tg_send(f"이미 게시된 게시물이에요 👉 {ps.get('permalink', '')}")
+            return
+        tg_send(f"⏳ 게시 중... ({pid})")
+        try:
+            media_id, link = ig_publish_carousel(post_images(pid), post_caption(pid))
+        except Exception as e:  # noqa: BLE001
+            ps["status"] = "error"
+            ps["error"] = str(e)[:500]
+            tg_send(f"❌ 게시 실패: {pid}\n{str(e)[:800]}\n\n다시 시도하려면 [승인]을 한 번 더 눌러주세요.")
+            return
+        ps.update(status="published", media_id=media_id, permalink=link, published_at=now_kst().isoformat())
+        tg("editMessageReplyMarkup", chat_id=chat_id, message_id=cb["message"]["message_id"], reply_markup={"inline_keyboard": []})
+        tg_send(f"🎉 게시 완료!\n{link}")
+    elif action == "hold":
+        ps["status"] = "held"
+        tg_send(f"⏸ 보류했어요 ({pid}).\n나중에 올리려면 위 메시지의 [승인]을 누르면 돼요.")
+    elif action == "edit":
+        ps["status"] = "edit_requested"
+        state["awaiting_feedback"] = pid
+        tg_send(f"✏️ 어떤 부분을 고칠지 이 채팅에 답장으로 보내주세요 ({pid}).\n다음 제작 때 반영해 수정본을 다시 보내드릴게요.")
+
+
+def handle_message(msg, state):
+    chat_id = str(msg["chat"]["id"])
+    text = (msg.get("text") or "").strip()
+    if text.startswith("/start"):
+        tg("sendMessage", chat_id=chat_id, text=f"키친몰링 인스타봇입니다 🍳\n이 채팅의 ID: {chat_id}\n(GitHub Secrets 의 TG_CHAT_ID 에 등록하세요)")
+        return
+    if chat_id != str(env("TG_CHAT_ID")):
+        return
+    if text.startswith("/next"):
+        today = now_kst().date()
+        lines = []
+        for p in all_posts():
+            d = p.get("publish_at", "")[:10]
+            if today.isoformat() <= d <= (today + timedelta(days=7)).isoformat():
+                st = state["posts"].get(p["id"], {}).get("status", "예정")
+                lines.append(f"{d} · {p.get('series', '')} · {p['id']} · {st}")
+        tg_send("📅 앞으로 7일\n" + ("\n".join(lines) or "예정된 게시물이 없어요"))
+        return
+    if text.startswith("/send"):
+        from notify import send_preview
+        pid = text.split(maxsplit=1)[1] if " " in text else ""
+        try:
+            post = load_post(pid)
+            post.setdefault("id", pid)
+            send_preview(post, state)
+        except FileNotFoundError:
+            tg_send(f"게시물을 찾을 수 없어요: {pid}")
+        return
+    pid = state.get("awaiting_feedback")
+    if pid and text:
+        FEEDBACK.mkdir(exist_ok=True)
+        with open(FEEDBACK / f"{pid}.md", "a", encoding="utf-8") as f:
+            f.write(f"- {now_kst():%Y-%m-%d %H:%M} {text}\n")
+        state.pop("awaiting_feedback", None)
+        tg_send("📝 수정 요청을 저장했어요. 다음 제작 세션에서 반영할게요!")
+
+
+def main():
+    state = load_state()
+    updates = tg("getUpdates", offset=state.get("tg_offset", 0), timeout=0,
+                 allowed_updates=["message", "callback_query"])
+    for u in updates:
+        state["tg_offset"] = u["update_id"] + 1
+        try:
+            if "callback_query" in u:
+                handle_callback(u["callback_query"], state)
+            elif "message" in u:
+                handle_message(u["message"], state)
+        finally:
+            save_state(state)
+    print(f"처리한 업데이트 {len(updates)}건")
+
+
+if __name__ == "__main__":
+    main()

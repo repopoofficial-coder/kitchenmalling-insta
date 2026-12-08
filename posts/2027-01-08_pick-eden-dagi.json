@@ -1,0 +1,61 @@
+{
+  "id": "2027-01-08_pick-eden-dagi",
+  "series": "주간 에디터 픽",
+  "category": "추천템",
+  "publish_at": "2027-01-08T19:00:00+09:00",
+  "products": [
+    {
+      "name": "이든 백자 3인 다기세트 5p",
+      "url": "https://www.kitchenmalling.com/product/detail.html?product_no=1461"
+    }
+  ],
+  "slides": [
+    {
+      "type": "pick_cover",
+      "label": "이번 주 에디터 픽 #1",
+      "name": "이든 백자\n3인 다기세트",
+      "price": "69,500원",
+      "image": {
+        "src": "../assets/products/eden_dagi_main.jpg"
+      },
+      "expr": "cool"
+    },
+    {
+      "type": "point",
+      "num": 1,
+      "title": "군더더기 없는 순백자!",
+      "image": {
+        "src": "../assets/products/eden_dagi_cups.jpg"
+      },
+      "body": "무늬 없는 **새하얀 백자**라 찻물 색이 그대로 보여요\n녹차·보이차·꽃차 어떤 차를 담아도 예쁘답니다 🍵\n은은한 광택 덕분에 올려두기만 해도 분위기 UP"
+    },
+    {
+      "type": "point",
+      "num": 2,
+      "title": "딱 필요한 5피스 구성!",
+      "image": {
+        "src": "../assets/products/eden_dagi_table.jpg"
+      },
+      "body": "**차호 + 숙우 + 찻잔 3개**로 구성돼서\n따로 살 필요 없이 바로 티타임 시작 가능해요\n다기 입문용으로 이만한 구성이 없어요 👍"
+    },
+    {
+      "type": "pick_for",
+      "title": "이런 분께 추천해요",
+      "image": {
+        "src": "../assets/products/eden_dagi_close.jpg"
+      },
+      "items": [
+        "다기를 **처음 장만**하는 분",
+        "**집들이·명절 선물** 고민 중인 분",
+        "3인 가족 **주말 티타임**을 즐기고 싶은 분"
+      ]
+    },
+    {
+      "type": "cta",
+      "image": {
+        "src": "../assets/cta_ocean.png"
+      }
+    }
+  ],
+  "caption": "이번 주 에디터 픽은 '이든 백자 3인 다기세트' 🍵\n\n✔️ 무늬 없는 순백자라 어떤 차든 예쁘게\n✔️ 차호 + 숙우 + 찻잔 3개, 5피스 구성\n✔️ 다기 입문·선물용으로 추천\n\n🛒 프로필 링크 > 키친몰링에서 '이든 백자'를 검색해보세요\n\n#키친몰링 #에디터픽 #다기세트 #백자다기 #홈카페 #티타임 #집들이선물 #명절선물 #주방용품추천"
+}
