@@ -7,7 +7,7 @@ posts/*.json ──(제작 세션: generator/build.py)──▶ media/<게시물
                                                         │
 매일 09:00  daily-preview.yml ── 텔레그램 미리보기 + [승인][보류][수정요청]
 10분마다    poll-approvals.yml ── 버튼 확인 → 승인 시 인스타그램 캐러셀 게시 → 링크 회신
-매월 1일    refresh-token.yml ── 인스타그램 토큰 갱신
+(수동)      check-instagram.yml ── 토큰·계정 연결 확인 (게시 안 함)
 ```
 
 ## 폴더 구성
@@ -26,9 +26,8 @@ posts/*.json ──(제작 세션: generator/build.py)──▶ media/<게시물
 |---|---|---|
 | `TG_BOT_TOKEN` | ✅ | BotFather 가 준 봇 토큰 |
 | `TG_CHAT_ID` | ✅ | 봇에게 `/start` 를 보내면 알려주는 채팅 ID |
-| `IG_TOKEN` | ✅ | 인스타그램 장기 액세스 토큰 (Instagram 로그인 API) |
-| `IG_USER_ID` | 선택 | 인스타그램 계정 ID (없으면 자동 조회) |
-| `GH_PAT` | 권장 | Secrets 쓰기 권한 GitHub 토큰 — 있으면 인스타 토큰을 매월 자동 교체 |
+| `IG_TOKEN` | ✅ | Meta 앱 "Instagram API – 통합 로그인(Unified login)"의 시스템 사용자 액세스 토큰(SUAT, 만료 없음) |
+| `IG_USER_ID` | ✅ | 인스타그램 프로페셔널 계정 ID (17841로 시작하는 숫자) |
 
 ## 텔레그램 사용법
 - **✅ 승인** → 바로 인스타그램에 게시, 링크 회신 (승인 후 최대 10여 분 소요)

@@ -3,8 +3,9 @@
 필요한 GitHub Secrets / 환경변수
   TG_BOT_TOKEN   텔레그램 봇 토큰 (BotFather)
   TG_CHAT_ID     승인받을 텔레그램 채팅 ID (봇에게 메시지 보낸 뒤 /start 로 확인)
-  IG_TOKEN       인스타그램 장기 액세스 토큰 (Instagram 로그인 API)
-  IG_USER_ID     (선택) 인스타그램 계정 ID. 없으면 /me 로 조회
+  IG_TOKEN       인스타그램 토큰. 신규 앱은 "통합 로그인(Unified login)"의 시스템 사용자 토큰(SUAT, 만료 없음)
+  IG_USER_ID     인스타그램 프로페셔널 계정 ID (통합 로그인에서는 필수)
+  IG_HOST        (선택) 기본 graph.facebook.com (통합 로그인). 구 Instagram 로그인 토큰이면 graph.instagram.com
   IG_API_VERSION (선택) 예: v23.0. 비우면 버전 없는 기본 경로 사용
   MEDIA_BASE_URL (선택) 이미지 공개 주소 앞부분. 비우면 raw.githubusercontent.com 주소 자동 생성
 """
@@ -69,8 +70,9 @@ def tg_send(text, **kw):
 
 # ---------- Instagram (Instagram API with Instagram Login) ----------
 def ig_base():
+    host = env("IG_HOST") or "graph.facebook.com"
     v = env("IG_API_VERSION", "")
-    return "https://graph.instagram.com" + (f"/{v}" if v else "")
+    return f"https://{host}" + (f"/{v}" if v else "")
 
 
 def ig(method, path, **params):
@@ -82,7 +84,9 @@ def ig_user_id():
     uid = env("IG_USER_ID")
     if uid:
         return uid
-    return ig("GET", "me", fields="user_id,username")["user_id"]
+    if "graph.instagram.com" in ig_base():
+        return ig("GET", "me", fields="user_id,username")["user_id"]
+    raise SystemExit("IG_USER_ID 가 없습니다. 인스타그램 계정 ID를 GitHub Secrets 에 등록해 주세요.")
 
 
 def ig_wait(container_id, tries=30, delay=5):

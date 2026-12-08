@@ -1,7 +1,5 @@
-name: 인스타 토큰 월간 갱신
+name: 인스타 토큰 갱신 (구 Instagram 로그인 토큰 전용, 통합 로그인 토큰은 만료 없음)
 on:
-  schedule:
-    - cron: "0 1 1 * *"   # 매월 1일 10:00 KST
   workflow_dispatch:
 jobs:
   refresh:
