@@ -1,0 +1,27 @@
+name: 홈페이지 상품 카탈로그 수집
+on:
+  schedule:
+    - cron: "0 20 * * 0"   # 매주 월요일 05:00 KST
+  workflow_dispatch:
+    inputs:
+      products:
+        description: "이미지 목록을 받을 상품번호 (공백 구분, 비우면 전체 카탈로그)"
+        required: false
+permissions:
+  contents: write
+concurrency:
+  group: insta-state
+  cancel-in-progress: false
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python tools/catalog.py ${{ github.event.inputs.products }}
+      - run: |
+          git config user.name "kitchenmalling-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add catalog
+          git diff --cached --quiet || (git commit -m "catalog: 상품 목록 갱신" && git pull --rebase -q && git push)

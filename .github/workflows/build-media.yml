@@ -1,0 +1,49 @@
+name: 카드뉴스 이미지 생성
+on:
+  push:
+    branches: [main]
+    paths: ["posts/**", "generator/**", "assets/**"]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "전체 다시 생성 (yes)"
+        required: false
+permissions:
+  contents: write
+concurrency:
+  group: insta-state
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: 한글/이모지 폰트, 패키지 설치
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-cjk-extra fonts-noto-color-emoji > /dev/null
+          pip install -q jinja2 playwright pillow
+          test -x /usr/bin/google-chrome || (python -m playwright install --with-deps chromium && sudo ln -sf $(python -c "from playwright.sync_api import sync_playwright as s;p=s().start();print(p.chromium.executable_path)") /usr/bin/google-chrome)
+      - name: 이미지 생성
+        run: python generator/build.py ${{ github.event.inputs.all == 'yes' && '--all' || '' }}
+      - name: 커밋
+        run: |
+          git config user.name "kitchenmalling-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add media catalog || true
+          git diff --cached --quiet || (git commit -m "media: 카드뉴스 이미지 생성" && git pull --rebase -q && git push)
+      - name: 텔레그램 알림
+        if: success()
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID || vars.TG_CHAT_ID }}
+        run: |
+          python - <<'PY'
+          import sys; sys.path.insert(0, "bot")
+          from pathlib import Path
+          from common import tg_send
+          b = [x for x in Path(".built.txt").read_text().split("\n") if x] if Path(".built.txt").exists() else []
+          if b:
+              tg_send(f"📦 카드뉴스 {len(b)}건 이미지 준비 완료\n" + "\n".join("· " + x for x in b) + "\n\n/next 로 일정 확인, /send <ID> 로 미리보기")
+          PY

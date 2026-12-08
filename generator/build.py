@@ -21,10 +21,22 @@ ROOT = Path(__file__).resolve().parent.parent
 MEDIA = ROOT / "media"
 
 
+def source_hash(post_path):
+    """게시물 JSON + 템플릿/생성기 코드가 바뀌면 다시 빌드"""
+    import hashlib
+    h = hashlib.sha1(Path(post_path).read_bytes())
+    for f in sorted((ROOT / "generator").rglob("*")):
+        if f.is_file() and f.suffix in (".py", ".html", ".css"):
+            h.update(f.read_bytes())
+    return h.hexdigest()
+
+
 def build(post_path, force=False):
     post_path = Path(post_path)
     dest = MEDIA / post_path.stem
-    if dest.exists() and not force and any(dest.glob("*.jpg")):
+    stamp = dest / ".source_hash"
+    sh = source_hash(post_path)
+    if not force and stamp.exists() and stamp.read_text().strip() == sh and any(dest.glob("*.jpg")):
         return []
     with tempfile.TemporaryDirectory() as tmp:
         pngs = render(post_path, tmp)
@@ -37,6 +49,7 @@ def build(post_path, force=False):
             Image.open(p).convert("RGB").save(j, "JPEG", quality=92, optimize=True)
             out.append(j)
         (dest / "caption.txt").write_text((Path(tmp) / post_path.stem / "caption.txt").read_text(encoding="utf-8"), encoding="utf-8")
+    stamp.write_text(sh)
     return out
 
 
@@ -44,7 +57,10 @@ if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     force = "--all" in sys.argv
     targets = args or sorted((ROOT / "posts").glob("*.json"))
+    built = []
     for t in targets:
         files = build(t, force=force or bool(args))
         if files:
+            built.append(Path(t).stem)
             print(f"built {Path(t).stem}: {len(files)} slides")
+    (ROOT / ".built.txt").write_text("\n".join(built))

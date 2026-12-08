@@ -26,12 +26,40 @@ def rich(text):
     return Markup(t.replace("\n", "<br>"))
 
 
+CACHE = HERE.parent / "assets" / "cache"
+
+
+def fetch_remote(img):
+    """{"product": 번호, "i": 순번} 또는 {"url": 주소} -> 내려받은 로컬 파일 경로 (캐시)"""
+    import hashlib
+    import urllib.request
+    sys.path.insert(0, str(HERE.parent / "tools"))
+    if "product" in img:
+        from catalog import product_images
+        urls = product_images(int(img["product"]))
+        if not urls:
+            raise RuntimeError(f"상품 {img['product']} 이미지가 없습니다")
+        url = urls[int(img.get("i", 0)) % len(urls)]
+    else:
+        url = img["url"]
+    CACHE.mkdir(parents=True, exist_ok=True)
+    f = CACHE / (hashlib.md5(url.encode()).hexdigest() + Path(url.split("?")[0]).suffix.lower())
+    if not f.exists():
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            f.write_bytes(r.read())
+    return f
+
+
 def image_tag(img, base):
     """img: {"mascot": "pot", "expr": "happy"} | {"src": "path.jpg"} | {"placeholder": "설명"}"""
     if not img:
         return Markup("")
     if "mascot" in img:
         return Markup(mascot(img["mascot"], img.get("expr", "happy"), img.get("size", 400)))
+    if "product" in img or "url" in img:
+        img = {**img, "src": str(fetch_remote(img))}
+        base = Path("/")
     if "src" in img:
         import base64, mimetypes
         f = (base / img["src"]).resolve()
