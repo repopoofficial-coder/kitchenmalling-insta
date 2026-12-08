@@ -1,8 +1,8 @@
 {
-  "id": "2027-01-05_stainless-pot",
+  "id": "2026-12-09_salim-stainless-pot",
   "series": "살림 백서",
   "category": "사용법",
-  "publish_at": "2027-01-05T19:00:00+09:00",
+  "publish_at": "2026-12-09T19:00:00+09:00",
   "slides": [
     {
       "type": "cover",
@@ -67,5 +67,6 @@
       "name": "베쎄머 오리진 인덕션 316 스텐 통5중 양수냄비 24cm",
       "url": "https://www.kitchenmalling.com/product/detail.html?product_no=3377"
     }
-  ]
+  ],
+  "draft": false
 }

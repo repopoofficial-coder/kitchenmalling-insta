@@ -1,0 +1,103 @@
+{
+  "id": "2026-12-24_formula-homeparty",
+  "series": "그릇 구매 공식",
+  "category": "고르는 법",
+  "products": [
+    {
+      "name": "아이다 노르딕 도자기 타원 접시 9인치",
+      "url": "https://www.kitchenmalling.com/product/detail.html?product_no=3807"
+    },
+    {
+      "name": "미뉴엣 빈티지 타원 접시",
+      "url": "https://www.kitchenmalling.com/product/detail.html?product_no=3706"
+    },
+    {
+      "name": "이츠 버블 유광 도자기 소스볼 11cm 4p 세트",
+      "url": "https://www.kitchenmalling.com/product/detail.html?product_no=3672"
+    },
+    {
+      "name": "이츠 뚜껑 양념 종지 홈 트레이 포함 세트",
+      "url": "https://www.kitchenmalling.com/product/detail.html?product_no=3630"
+    }
+  ],
+  "slides": [
+    {
+      "type": "formula_cover",
+      "image": {
+        "product": 3807,
+        "i": 3
+      },
+      "l1": "홈파티를",
+      "l2": "준비하는",
+      "l3": "여러분에게",
+      "sub": "연말 홈파티, 그릇은 뭐가 필요할까?\n키친몰링의 주관적 그릇구매공식 vol.4"
+    },
+    {
+      "type": "formula_title",
+      "title": "그릇 구매 공식 vol.4",
+      "sub": "큰 접시, 앞접시, 소스볼? 홈파티엔 뭐가 필요할까?",
+      "question": "홈파티 그릇, 뭐가 필요해?",
+      "body": "연말이면 제일 많이 받는 질문이에요\n\n'손님 오는데 그릇이 부족하면 어떡하지?'\n\n딱 3가지만 챙기면 충분해요!\n에디터의 경험을 바탕으로 정리했습니다."
+    },
+    {
+      "type": "formula_q",
+      "num": 1,
+      "title": "메인 접시 있어요?",
+      "image": {
+        "product": 3706,
+        "i": 1
+      },
+      "image2": {
+        "product": 3807,
+        "i": 0
+      },
+      "body": "홈파티의 주인공은 **메인 요리를 담을 큰 접시**예요\n파스타·샐러드·고기를 담을 **타원 접시 1~2개**면\n테이블 가운데가 꽉 차 보여요\n\n__큰 타원 접시 하나가 세팅의 절반!__"
+    },
+    {
+      "type": "formula_q",
+      "num": 2,
+      "title": "앞접시는 몇 개?",
+      "image": {
+        "product": 3807,
+        "i": 2
+      },
+      "image2": {
+        "product": 3672,
+        "i": 5
+      },
+      "body": "앞접시는 **오는 사람 수 + 2개**를 추천해요\n음식 바꿔 담거나 디저트 먹을 때 꼭 부족하거든요 😂\n\n집에 있는 그릇이 제각각이라면\n**색감만 맞춰도** 훨씬 정돈돼 보여요"
+    },
+    {
+      "type": "formula_q",
+      "num": 3,
+      "title": "소스볼 챙겼어요?",
+      "image": {
+        "product": 3672,
+        "i": 1
+      },
+      "image2": {
+        "product": 3630,
+        "i": 0
+      },
+      "body": "의외로 제일 많이 부족한 게 **소스볼·종지**예요\n소스, 피클, 견과류, 과일까지\n**3~4개는 있어야** 테이블이 풍성해져요\n\n__큰 접시 1~2 / 앞접시 인원+2 / 소스볼 3~4__"
+    },
+    {
+      "type": "formula_end",
+      "image": {
+        "product": 3672,
+        "i": 2
+      },
+      "title": "축하합니다!\n홈파티 준비 끝났어요",
+      "body": "처음부터 다 새로 살 필요는 없어요\n**큰 접시 하나, 소스볼 몇 개**만 더해도 분위기가 확 달라져요 😊\n\n다음에는 새해맞이 '주방 정리'로 찾아뵐게요!"
+    },
+    {
+      "type": "cta",
+      "image": {
+        "src": "../assets/cta_ocean.png"
+      }
+    }
+  ],
+  "caption": "연말 홈파티, 그릇은 뭐가 필요할까? 🎄\n키친몰링의 주관적 그릇 구매 공식 vol.4\n\n1️⃣ 메인 접시 → 큰 타원 접시 1~2개\n2️⃣ 앞접시 → 오는 사람 수 + 2개\n3️⃣ 소스볼 → 3~4개\n\n📌 저장해두고 홈파티 전에 체크해보세요\n📷 사진 속 그릇: 아이다 노르딕 타원 접시 · 미뉴엣 빈티지 타원 접시 · 이츠 버블 소스볼\n\n#키친몰링 #그릇구매공식 #홈파티 #연말파티 #테이블세팅 #타원접시 #소스볼 #집들이 #주방용품추천",
+  "publish_at": "2026-12-24T19:00:00+09:00",
+  "draft": false
+}
