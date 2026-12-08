@@ -81,6 +81,9 @@ def handle_message(msg, state):
 
 def main():
     state = load_state()
+    bot_id = env("TG_BOT_TOKEN", required=True).split(":")[0]
+    if state.get("tg_bot") != bot_id:  # 봇을 새로 만들면 메시지 위치(offset)를 초기화
+        state["tg_bot"], state["tg_offset"] = bot_id, 0
     updates = tg("getUpdates", offset=state.get("tg_offset", 0), timeout=0,
                  allowed_updates=["message", "callback_query"])
     for u in updates:
