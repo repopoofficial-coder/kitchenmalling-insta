@@ -45,7 +45,7 @@ def handle_callback(cb, state):
 def handle_message(msg, state):
     chat_id = str(msg["chat"]["id"])
     text = (msg.get("text") or "").strip()
-    if text.startswith("/start"):
+    if text.startswith("/start") or chat_id != str(env("TG_CHAT_ID") or ""):
         tg("sendMessage", chat_id=chat_id, text=f"키친몰링 인스타봇입니다 🍳\n이 채팅의 ID: {chat_id}\n(GitHub Secrets 의 TG_CHAT_ID 에 등록하세요)")
         return
     if chat_id != str(env("TG_CHAT_ID")):
