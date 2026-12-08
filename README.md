@@ -5,7 +5,7 @@ Claude가 만든 카드뉴스를 매일 아침 텔레그램으로 받아보고, 
 ```
 posts/*.json ──(제작 세션: generator/build.py)──▶ media/<게시물ID>/01.jpg …
                                                         │
-매일 09:00  daily-preview.yml ── 텔레그램 미리보기 + [승인][보류][수정요청]
+매일 09:00  daily-preview.yml ── 텔레그램 미리보기 + [승인][보류][수정요청] + 네이버 블로그 글 메일(blog/)
 10분마다    poll-approvals.yml ── 버튼 확인 → 승인 시 인스타그램 캐러셀 게시 → 링크 회신
 (수동)      check-instagram.yml ── 토큰·계정 연결 확인 (게시 안 함)
 ```
@@ -27,6 +27,7 @@ posts/*.json ──(제작 세션: generator/build.py)──▶ media/<게시물
 | `TG_BOT_TOKEN` | ✅ | BotFather 가 준 봇 토큰 |
 | `TG_CHAT_ID` | ✅ | 봇에게 `/start` 를 보내면 알려주는 채팅 ID |
 | `IG_TOKEN` | ✅ | Meta 앱 "Instagram API – 통합 로그인(Unified login)"의 시스템 사용자 액세스 토큰(SUAT, 만료 없음) |
+| `MAIL_USER` / `MAIL_PASS` / `MAIL_TO` | 블로그 메일 | 보내는 Gmail 주소 / Gmail 앱 비밀번호 / 받는 주소 |
 | `IG_USER_ID` | ✅ | 인스타그램 프로페셔널 계정 ID (17841로 시작하는 숫자) |
 
 ## 텔레그램 사용법

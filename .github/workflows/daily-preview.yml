@@ -24,6 +24,17 @@ jobs:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID || vars.TG_CHAT_ID }}
         run: python bot/notify.py ${{ github.event.inputs.post_id }}
+      - name: 네이버 블로그 글 메일 발송
+        if: always()
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID || vars.TG_CHAT_ID }}
+          MAIL_USER: ${{ secrets.MAIL_USER }}
+          MAIL_PASS: ${{ secrets.MAIL_PASS }}
+          MAIL_TO: ${{ secrets.MAIL_TO || vars.MAIL_TO }}
+        run: |
+          pip install -q pillow jinja2 playwright
+          python bot/blog_mail.py ${{ github.event.inputs.post_id }}
       - name: 상태 저장
         run: |
           git config user.name "kitchenmalling-bot"
