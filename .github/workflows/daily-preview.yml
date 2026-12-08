@@ -22,7 +22,7 @@ jobs:
       - name: 텔레그램으로 미리보기 보내기
         env:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
-          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID || vars.TG_CHAT_ID }}
         run: python bot/notify.py ${{ github.event.inputs.post_id }}
       - name: 상태 저장
         run: |
