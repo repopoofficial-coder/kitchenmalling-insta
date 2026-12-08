@@ -13,7 +13,10 @@ from common import (FEEDBACK, all_posts, env, ig_publish_carousel, load_post, lo
 
 def handle_callback(cb, state):
     chat_id = str(cb["message"]["chat"]["id"])
-    tg("answerCallbackQuery", callback_query_id=cb["id"])
+    try:  # 10분마다 확인하므로 버튼 응답 시간이 지나 실패할 수 있음 → 무시
+        tg("answerCallbackQuery", callback_query_id=cb["id"])
+    except Exception:  # noqa: BLE001
+        pass
     if chat_id != str(env("TG_CHAT_ID")):
         return
     action, pid = cb["data"].split(":", 1)
@@ -93,6 +96,12 @@ def main():
                 handle_callback(u["callback_query"], state)
             elif "message" in u:
                 handle_message(u["message"], state)
+        except Exception as e:  # noqa: BLE001
+            print("처리 실패:", e)
+            try:
+                tg_send(f"⚠️ 버튼 처리 중 오류가 났어요. 같은 버튼을 한 번 더 눌러주세요.\n{str(e)[:300]}")
+            except Exception:  # noqa: BLE001
+                pass
         finally:
             save_state(state)
     print(f"처리한 업데이트 {len(updates)}건")
