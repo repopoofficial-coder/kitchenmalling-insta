@@ -7,7 +7,7 @@
 """
 from datetime import timedelta
 
-from common import (FEEDBACK, all_posts, env, ig_publish_carousel, load_post, load_state, now_kst,
+from common import (FEEDBACK, POSTS, all_posts, env, ig_publish_carousel, load_post, load_state, now_kst,
                     post_caption, post_images, save_state, tg, tg_send)
 
 
@@ -20,6 +20,9 @@ def handle_callback(cb, state):
     if chat_id != str(env("TG_CHAT_ID")):
         return
     action, pid = cb["data"].split(":", 1)
+    if not (POSTS / f"{pid}.json").exists():
+        tg_send(f"이 버튼은 예전 테스트 메시지라 처리하지 않았어요 ({pid})")
+        return
     ps = state["posts"].setdefault(pid, {})
     if action == "ok":
         if ps.get("status") == "published":

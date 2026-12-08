@@ -27,5 +27,5 @@ jobs:
         run: |
           git config user.name "kitchenmalling-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add state feedback || true
-          git diff --cached --quiet || (git commit -m "state: telegram updates" && git push)
+          git add state; [ -d feedback ] && git add feedback || true
+          git diff --cached --quiet || (git commit -m "state: telegram updates" && git pull --rebase -q && git push)

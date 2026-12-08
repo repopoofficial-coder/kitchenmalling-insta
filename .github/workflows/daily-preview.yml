@@ -40,4 +40,4 @@ jobs:
           git config user.name "kitchenmalling-bot"
           git config user.email "bot@users.noreply.github.com"
           git add state || true
-          git diff --cached --quiet || (git commit -m "state: preview sent" && git push)
+          git diff --cached --quiet || (git commit -m "state: preview sent" && git pull --rebase -q && git push)
