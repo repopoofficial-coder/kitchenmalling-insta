@@ -36,10 +36,12 @@ def fetch_remote(img):
     sys.path.insert(0, str(HERE.parent / "tools"))
     if "product" in img:
         from catalog import product_images
-        urls = product_images(int(img["product"]))
+        d = product_images(int(img["product"]))
+        kind, idx = ("detail", img["d"]) if "d" in img else ("main", img.get("i", 0))
+        urls = d[kind]
         if not urls:
-            raise RuntimeError(f"상품 {img['product']} 이미지가 없습니다")
-        url = urls[int(img.get("i", 0)) % len(urls)]
+            raise RuntimeError(f"상품 {img['product']} {kind} 이미지가 없습니다")
+        url = urls[int(idx) % len(urls)]
     else:
         url = img["url"]
     CACHE.mkdir(parents=True, exist_ok=True)

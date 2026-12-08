@@ -69,24 +69,58 @@ def build_catalog():
 
 
 def product_images(no, refresh=False):
-    """상품 상세의 대표/추가 큰 이미지 URL 목록 (글자 없는 상품컷 위주)"""
+    """상품 이미지 {"main": 대표/추가 큰 이미지(글자 없는 상품컷), "detail": 상세페이지 이미지(연출컷, 글자 포함 가능)}"""
     f = CAT / "images" / f"{no}.json"
     if f.exists() and not refresh:
-        return json.loads(f.read_text(encoding="utf-8"))
+        d = json.loads(f.read_text(encoding="utf-8"))
+        return d if isinstance(d, dict) else {"main": d, "detail": []}
     page = get(f"{BASE}/product/detail.html?product_no={no}")
-    urls = []
+    main, detail = [], []
     for u in re.findall(r'((?:https?:)?//[^"\'\s]+/web/product/(?:big|extra/big)/[^"\'\s]+\.(?:jpg|jpeg|png))', page):
         u = absurl(u)
-        if u not in urls:
-            urls.append(u)
+        if u not in main:
+            main.append(u)
+    for u in re.findall(r'(https?://[^"\'\s]*imghost\.cafe24\.com/[^"\'\s]+\.(?:jpg|jpeg|png))', page):
+        if u not in detail:
+            detail.append(u)
+    d = {"main": main, "detail": detail}
     f.parent.mkdir(parents=True, exist_ok=True)
-    f.write_text(json.dumps(urls, ensure_ascii=False, indent=1), encoding="utf-8")
-    return urls
+    f.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    return d
+
+
+def contact_sheet(no):
+    """상품 이미지 전체를 번호 붙인 한 장으로 (catalog/sheets/<번호>.jpg) — 사진 고를 때 확인용"""
+    import io
+    from PIL import Image, ImageDraw
+    d = product_images(no)
+    items = [("i", k, u) for k, u in enumerate(d["main"])] + [("d", k, u) for k, u in enumerate(d["detail"][:30])]
+    w, cols = 260, 6
+    rows = (len(items) + cols - 1) // cols or 1
+    sheet = Image.new("RGB", (cols * w, rows * w), "#222")
+    dr = ImageDraw.Draw(sheet)
+    for n, (kind, k, u) in enumerate(items):
+        try:
+            req = urllib.request.Request(u, headers=UA)
+            im = Image.open(io.BytesIO(urllib.request.urlopen(req, timeout=40).read())).convert("RGB")
+        except Exception:  # noqa: BLE001
+            continue
+        r = max(w / im.width, w / im.height)
+        im = im.resize((max(w, int(im.width * r)), max(w, int(im.height * r))))
+        left, top = (im.width - w) // 2, (im.height - w) // 2
+        sheet.paste(im.crop((left, top, left + w, top + w)), ((n % cols) * w, (n // cols) * w))
+        x, y = (n % cols) * w, (n // cols) * w
+        dr.rectangle([x, y, x + 74, y + 30], fill="#000")
+        dr.text((x + 6, y + 6), f"{kind}{k} {im.height}", fill="#ff0")
+    (CAT / "sheets").mkdir(parents=True, exist_ok=True)
+    sheet.save(CAT / "sheets" / f"{no}.jpg", quality=80)
 
 
 if __name__ == "__main__":
     if len(sys.argv) > 1:
         for a in sys.argv[1:]:
-            print(a, product_images(int(a), refresh=True))
+            d = product_images(int(a), refresh=True)
+            print(a, len(d["main"]), len(d["detail"]))
+            contact_sheet(int(a))
     else:
         build_catalog()
