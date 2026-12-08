@@ -1,3 +1,17 @@
-[
- "https://www.kitchenmalling.com/web/product/big/202411/2398ae1f597ae5448a2232f02f5cd99c.jpg"
-]
+{
+ "main": [
+  "https://www.kitchenmalling.com/web/product/big/202411/2398ae1f597ae5448a2232f02f5cd99c.jpg"
+ ],
+ "detail": [
+  "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A5076_01.jpg",
+  "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A5076_02.jpg",
+  "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A5076_03.jpg",
+  "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A5076_04.jpg",
+  "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A5076_05.jpg",
+  "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A5076_06.jpg",
+  "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A5076_07.jpg",
+  "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A5076_08.jpg",
+  "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A5076_09.jpg",
+  "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A5076_10.jpg"
+ ]
+}

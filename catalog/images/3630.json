@@ -1,4 +1,7 @@
-[
- "https://www.kitchenmalling.com/web/product/big/202604/dcd20e8417c0534675b0cf3a0484970c.jpg",
- "https://www.kitchenmalling.com/web/product/extra/big/202604/edf87f297ed5b343946ac23d5b61d420.jpg"
-]
+{
+ "main": [
+  "https://www.kitchenmalling.com/web/product/big/202604/dcd20e8417c0534675b0cf3a0484970c.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202604/edf87f297ed5b343946ac23d5b61d420.jpg"
+ ],
+ "detail": []
+}

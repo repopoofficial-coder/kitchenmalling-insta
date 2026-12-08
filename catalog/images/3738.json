@@ -1,7 +1,10 @@
-[
- "https://www.kitchenmalling.com/web/product/big/202608/45278352fa41fc44212e85e2d1027ba1.jpg",
- "https://www.kitchenmalling.com/web/product/extra/big/202608/9879b3f4799e6c021288f81fe02fcdb0.jpg",
- "https://www.kitchenmalling.com/web/product/extra/big/202608/46edb048c92146e7b6195bee2d64beea.jpg",
- "https://www.kitchenmalling.com/web/product/extra/big/202608/3a8d172eba1271cc0fb7c370ae669de3.jpg",
- "https://www.kitchenmalling.com/web/product/extra/big/202608/db0d6874f393c2e6261e241a95eb30ac.jpg"
-]
+{
+ "main": [
+  "https://www.kitchenmalling.com/web/product/big/202608/45278352fa41fc44212e85e2d1027ba1.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202608/9879b3f4799e6c021288f81fe02fcdb0.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202608/46edb048c92146e7b6195bee2d64beea.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202608/3a8d172eba1271cc0fb7c370ae669de3.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202608/db0d6874f393c2e6261e241a95eb30ac.jpg"
+ ],
+ "detail": []
+}

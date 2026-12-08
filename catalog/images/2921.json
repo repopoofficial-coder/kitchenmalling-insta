@@ -1,3 +1,25 @@
-[
- "https://www.kitchenmalling.com/web/product/big/202411/b3993e900aec055d705d440490906261.jpg"
-]
+{
+ "main": [
+  "https://www.kitchenmalling.com/web/product/big/202411/b3993e900aec055d705d440490906261.jpg"
+ ],
+ "detail": [
+  "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A5077_01.jpg",
+  "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A5077_02.jpg",
+  "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A5077_03.jpg",
+  "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A5077_04.jpg",
+  "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A5077_05.jpg",
+  "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A5077_06.jpg",
+  "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A5077_07.jpg",
+  "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A5077_08.jpg",
+  "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A5077_09.jpg",
+  "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A5077_10.jpg",
+  "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A5077_11.jpg",
+  "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A5077_12.jpg",
+  "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A5077_13.jpg",
+  "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A5077_14.jpg",
+  "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A5077_15.jpg",
+  "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A5077_16.jpg",
+  "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A5077_17.jpg",
+  "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A5077_18.jpg"
+ ]
+}
