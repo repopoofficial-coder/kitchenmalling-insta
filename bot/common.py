@@ -155,10 +155,56 @@ def all_posts():
 
 
 def load_state():
-    p = STATE / "status.json"
-    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"posts": {}, "tg_offset": 0}
+    """상태는 충돌을 줄이려고 파일을 나눠 저장한다: state/tg.json + state/posts/<ID>.json"""
+    s = {"posts": {}, "tg_offset": 0}
+    legacy = STATE / "status.json"
+    if legacy.exists():
+        s.update(json.loads(legacy.read_text(encoding="utf-8")))
+    tgf = STATE / "tg.json"
+    if tgf.exists():
+        s.update(json.loads(tgf.read_text(encoding="utf-8")))
+    for f in sorted((STATE / "posts").glob("*.json")):
+        s["posts"][f.stem] = json.loads(f.read_text(encoding="utf-8"))
+    return s
 
 
 def save_state(s):
-    STATE.mkdir(exist_ok=True)
-    (STATE / "status.json").write_text(json.dumps(s, ensure_ascii=False, indent=2), encoding="utf-8")
+    (STATE / "posts").mkdir(parents=True, exist_ok=True)
+    for pid, v in s.get("posts", {}).items():
+        f = STATE / "posts" / f"{pid}.json"
+        new = json.dumps(v, ensure_ascii=False, indent=2)
+        if not f.exists() or f.read_text(encoding="utf-8") != new:
+            f.write_text(new, encoding="utf-8")
+    tg_part = {k: v for k, v in s.items() if k != "posts"}
+    (STATE / "tg.json").write_text(json.dumps(tg_part, ensure_ascii=False, indent=2), encoding="utf-8")
+    legacy = STATE / "status.json"
+    if legacy.exists():
+        legacy.unlink()
+
+
+def git_sync(message):
+    """Actions 안에서 상태 변경을 바로 커밋·푸시 (다른 작업과 동시에 돌아도 rebase 로 합침)"""
+    import subprocess
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return
+    run = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True)
+    run("config", "user.name", "kitchenmalling-bot")
+    run("config", "user.email", "bot@users.noreply.github.com")
+    run("add", "-A", "state")
+    if (ROOT / "feedback").exists():
+        run("add", "feedback")
+    if run("diff", "--cached", "--quiet").returncode == 0:
+        return
+    run("commit", "-m", message)
+    for _ in range(3):
+        run("pull", "--rebase", "-q")
+        if run("push", "-q").returncode == 0:
+            return
+        time.sleep(3)
+    print("⚠️ 상태 push 실패")
+
+
+def git_pull():
+    import subprocess
+    if os.environ.get("GITHUB_ACTIONS"):
+        subprocess.run(["git", "pull", "--rebase", "-q"], cwd=ROOT, capture_output=True)

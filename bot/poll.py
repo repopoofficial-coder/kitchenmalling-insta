@@ -7,7 +7,7 @@
 """
 from datetime import timedelta
 
-from common import (FEEDBACK, POSTS, all_posts, env, ig_publish_carousel, load_post, load_state, now_kst,
+from common import (FEEDBACK, POSTS, git_pull, git_sync, all_posts, env, ig_publish_carousel, load_post, load_state, now_kst,
                     post_caption, post_images, save_state, tg, tg_send)
 
 
@@ -86,28 +86,44 @@ def handle_message(msg, state):
 
 
 def main():
-    state = load_state()
+    """POLL_MINUTES 동안 텔레그램을 계속 기다리며(롱폴링) 버튼을 바로 처리한다. 0이면 한 번만 확인."""
+    import time
+    deadline = time.time() + float(env("POLL_MINUTES") or 0) * 60
     bot_id = env("TG_BOT_TOKEN", required=True).split(":")[0]
-    if state.get("tg_bot") != bot_id:  # 봇을 새로 만들면 메시지 위치(offset)를 초기화
-        state["tg_bot"], state["tg_offset"] = bot_id, 0
-    updates = tg("getUpdates", offset=state.get("tg_offset", 0), timeout=0,
-                 allowed_updates=["message", "callback_query"])
-    for u in updates:
-        state["tg_offset"] = u["update_id"] + 1
+    total = 0
+    while True:
+        git_pull()  # 새 게시물·이미지·상태 반영
+        state = load_state()
+        if state.get("tg_bot") != bot_id:  # 봇을 새로 만들면 메시지 위치(offset)를 초기화
+            state["tg_bot"], state["tg_offset"] = bot_id, 0
+        wait = 50 if time.time() < deadline - 60 else 0
         try:
-            if "callback_query" in u:
-                handle_callback(u["callback_query"], state)
-            elif "message" in u:
-                handle_message(u["message"], state)
+            updates = tg("getUpdates", offset=state.get("tg_offset", 0), timeout=wait,
+                         allowed_updates=["message", "callback_query"])
         except Exception as e:  # noqa: BLE001
-            print("처리 실패:", e)
+            print("getUpdates 실패:", e)
+            time.sleep(10)
+            updates = []
+        for u in updates:
+            state["tg_offset"] = u["update_id"] + 1
             try:
-                tg_send(f"⚠️ 버튼 처리 중 오류가 났어요. 같은 버튼을 한 번 더 눌러주세요.\n{str(e)[:300]}")
-            except Exception:  # noqa: BLE001
-                pass
-        finally:
-            save_state(state)
-    print(f"처리한 업데이트 {len(updates)}건")
+                if "callback_query" in u:
+                    handle_callback(u["callback_query"], state)
+                elif "message" in u:
+                    handle_message(u["message"], state)
+            except Exception as e:  # noqa: BLE001
+                print("처리 실패:", e)
+                try:
+                    tg_send(f"⚠️ 버튼 처리 중 오류가 났어요. 같은 버튼을 한 번 더 눌러주세요.\n{str(e)[:300]}")
+                except Exception:  # noqa: BLE001
+                    pass
+            finally:
+                save_state(state)
+                git_sync("state: telegram updates")
+        total += len(updates)
+        if time.time() >= deadline:
+            break
+    print(f"처리한 업데이트 {total}건")
 
 
 if __name__ == "__main__":

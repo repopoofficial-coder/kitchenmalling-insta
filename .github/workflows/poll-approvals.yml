@@ -1,31 +1,29 @@
 name: 승인 확인 및 게시
+# 텔레그램을 계속 기다리며(롱폴링) [승인]을 누르면 1분 안에 게시한다.
+# 한 번 실행에 약 5시간 40분 동안 대기하고, 매시간 다음 실행이 줄을 서서 끊김 없이 이어받는다.
 on:
   schedule:
-    - cron: "*/10 * * * *"   # 10분마다 (GitHub 사정에 따라 몇 분 늦을 수 있음)
+    - cron: "7 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
-  group: insta-state
+  group: poller
   cancel-in-progress: false
 jobs:
   poll:
     runs-on: ubuntu-latest
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - name: 텔레그램 확인 → 승인 시 인스타그램 게시
+      - name: 텔레그램 대기 → 승인 시 인스타그램 게시
         env:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID || vars.TG_CHAT_ID }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID || vars.IG_USER_ID }}
+          POLL_MINUTES: "340"
         run: python bot/poll.py
-      - name: 상태 저장
-        if: always()
-        run: |
-          git config user.name "kitchenmalling-bot"
-          git config user.email "bot@users.noreply.github.com"
-          git add state; [ -d feedback ] && git add feedback || true
-          git diff --cached --quiet || (git commit -m "state: telegram updates" && git pull --rebase -q && git push)
