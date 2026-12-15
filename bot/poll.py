@@ -7,7 +7,7 @@
 """
 from datetime import timedelta
 
-from common import (FEEDBACK, POSTS, git_pull, git_sync, all_posts, env, ig_publish_carousel, load_post, load_state, now_kst,
+from common import (FEEDBACK, POSTS, git_pull, git_sync, publish_post, post_files, all_posts, env, ig_publish_carousel, load_post, load_state, now_kst,
                     post_caption, post_images, save_state, tg, tg_send)
 
 
@@ -29,23 +29,54 @@ def handle_callback(cb, state):
             tg_send(f"이미 게시된 게시물이에요 👉 {ps.get('permalink', '')}")
             return
         tg_send(f"⏳ 게시 중... ({pid})")
-        try:
-            media_id, link = ig_publish_carousel(post_images(pid), post_caption(pid))
-        except Exception as e:  # noqa: BLE001
-            ps["status"] = "error"
-            ps["error"] = str(e)[:500]
-            tg_send(f"❌ 게시 실패: {pid}\n{str(e)[:800]}\n\n다시 시도하려면 [승인]을 한 번 더 눌러주세요.")
-            return
-        ps.update(status="published", media_id=media_id, permalink=link, published_at=now_kst().isoformat())
-        tg("editMessageReplyMarkup", chat_id=chat_id, message_id=cb["message"]["message_id"], reply_markup={"inline_keyboard": []})
-        tg_send(f"🎉 게시 완료!\n{link}")
+        ps["attempts"] = 0
+        if publish_post(pid, state):
+            try:
+                tg("editMessageReplyMarkup", chat_id=chat_id, message_id=cb["message"]["message_id"], reply_markup={"inline_keyboard": []})
+            except Exception:  # noqa: BLE001
+                pass
     elif action == "hold":
+        if ps.get("status") == "published":
+            tg_send(f"이미 게시된 게시물이라 보류할 수 없어요 👉 {ps.get('permalink', '')}")
+            return
         ps["status"] = "held"
-        tg_send(f"⏸ 보류했어요 ({pid}).\n나중에 올리려면 위 메시지의 [승인]을 누르면 돼요.")
+        tg_send(f"⏸ 보류했어요 ({pid}). 자동 게시하지 않아요.\n나중에 올리려면 위 메시지의 [🚀 지금 게시]를 누르면 돼요.")
     elif action == "edit":
         ps["status"] = "edit_requested"
         state["awaiting_feedback"] = pid
         tg_send(f"✏️ 어떤 부분을 고칠지 이 채팅에 답장으로 보내주세요 ({pid}).\n다음 제작 때 반영해 수정본을 다시 보내드릴게요.")
+
+
+def auto_publish_due(state):
+    """예정 시각이 지난 게시물을 승인 없이 자동 게시 (보류·초안 제외, 실패 시 10분 간격 최대 3회)"""
+    from datetime import datetime, timedelta
+    now = now_kst()
+    for p in all_posts():
+        pid = p["id"]
+        ps = state["posts"].get(pid, {})
+        if p.get("draft") or ps.get("status") in ("published", "held", "retired", "skipped"):
+            continue
+        try:
+            at = datetime.fromisoformat(p.get("publish_at", ""))
+        except ValueError:
+            continue
+        if at > now:
+            continue
+        if now - at > timedelta(hours=36):  # 너무 오래 지난 건 자동으로 올리지 않음
+            state["posts"].setdefault(pid, {})["status"] = "skipped"
+            tg_send(f"⏭ 예정 시각이 36시간 넘게 지나 자동 게시하지 않았어요 ({pid}).\n올리려면 /send {pid} 후 [🚀 지금 게시]")
+            continue
+        if ps.get("attempts", 0) >= 3:
+            continue
+        last = ps.get("last_attempt")
+        if last and now - datetime.fromisoformat(last) < timedelta(minutes=10):
+            continue
+        if not post_files(pid):
+            continue  # 이미지가 아직 안 만들어짐
+        print("자동 게시:", pid)
+        publish_post(pid, state, reason=" (예정 시각 자동 게시)")
+        save_state(state)
+        git_sync("state: auto publish")
 
 
 def handle_message(msg, state):
@@ -96,6 +127,10 @@ def main():
         state = load_state()
         if state.get("tg_bot") != bot_id:  # 봇을 새로 만들면 메시지 위치(offset)를 초기화
             state["tg_bot"], state["tg_offset"] = bot_id, 0
+        try:
+            auto_publish_due(state)
+        except Exception as e:  # noqa: BLE001
+            print("자동 게시 확인 실패:", e)
         wait = 50 if time.time() < deadline - 60 else 0
         try:
             updates = tg("getUpdates", offset=state.get("tg_offset", 0), timeout=wait,

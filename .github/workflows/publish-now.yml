@@ -1,0 +1,32 @@
+name: 지금 바로 게시 (수동)
+on:
+  workflow_dispatch:
+    inputs:
+      post_id:
+        description: "게시물 ID"
+        required: true
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID || vars.TG_CHAT_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID || vars.IG_USER_ID }}
+        run: |
+          python - <<'PY'
+          import sys; sys.path.insert(0, "bot")
+          from common import load_state, save_state, publish_post, git_sync
+          pid = "${{ github.event.inputs.post_id }}"
+          s = load_state(); s["posts"].setdefault(pid, {})["attempts"] = 0
+          ok = publish_post(pid, s, reason=" (수동)")
+          save_state(s); git_sync("state: publish now")
+          sys.exit(0 if ok else 1)
+          PY

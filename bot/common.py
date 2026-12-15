@@ -64,6 +64,35 @@ def tg(method, **payload):
     return res["result"]
 
 
+def tg_media_group(files):
+    """이미지 파일을 직접 업로드해서 앨범으로 보낸다 (URL 방식은 텔레그램이 가끔 못 받아감)"""
+    import uuid
+    token = env("TG_BOT_TOKEN", required=True)
+    chat = env("TG_CHAT_ID", required=True)
+    for i in range(0, len(files), 10):
+        chunk = files[i:i + 10]
+        boundary = uuid.uuid4().hex
+        media = [{"type": "photo", "media": f"attach://f{k}"} for k in range(len(chunk))]
+        parts = []
+        for name, val in (("chat_id", str(chat)), ("media", json.dumps(media))):
+            parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{name}"\r\n\r\n{val}\r\n'.encode())
+        for k, f in enumerate(chunk):
+            parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="f{k}"; filename="{k}.jpg"\r\n'
+                         f'Content-Type: image/jpeg\r\n\r\n'.encode() + Path(f).read_bytes() + b"\r\n")
+        parts.append(f"--{boundary}--\r\n".encode())
+        req = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendMediaGroup", data=b"".join(parts),
+                                     method="POST", headers={"Content-Type": f"multipart/form-data; boundary={boundary}"})
+        for attempt in range(3):
+            try:
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    json.loads(r.read().decode())
+                break
+            except Exception:  # noqa: BLE001
+                if attempt == 2:
+                    raise
+                time.sleep(5)
+
+
 def tg_send(text, **kw):
     return tg("sendMessage", chat_id=env("TG_CHAT_ID", required=True), text=text, **kw)
 
@@ -108,7 +137,14 @@ def ig_publish_carousel(image_urls, caption):
     else:
         children = []
         for u in image_urls[:10]:
-            children.append(ig("POST", f"{uid}/media", image_url=u, is_carousel_item="true")["id"])
+            for attempt in range(3):  # 인스타가 이미지 주소를 일시적으로 못 읽는 경우 재시도
+                try:
+                    children.append(ig("POST", f"{uid}/media", image_url=u, is_carousel_item="true")["id"])
+                    break
+                except RuntimeError:
+                    if attempt == 2:
+                        raise
+                    time.sleep(10)
         for ch in children:
             ig_wait(ch)
         c = ig("POST", f"{uid}/media", media_type="CAROUSEL", children=",".join(children), caption=caption)["id"]
@@ -138,6 +174,38 @@ def post_images(post_id):
         raise RuntimeError(f"media/{post_id} 에 이미지가 없습니다. build.py 를 먼저 실행하세요.")
     base = media_base_url()
     return [f"{base}/{post_id}/{urllib.parse.quote(f.name)}" for f in files]
+
+
+def post_files(post_id):
+    return sorted((MEDIA / post_id).glob("*.jpg"))
+
+
+def publish_post(pid, state, reason=""):
+    """게시물 하나를 인스타그램에 올리고 상태·텔레그램 알림까지 처리. 성공 시 True"""
+    ps = state["posts"].setdefault(pid, {})
+    if ps.get("status") == "published":
+        return True
+    try:
+        media_id, link = ig_publish_carousel(post_images(pid), post_caption(pid))
+    except Exception as e:  # noqa: BLE001
+        ps["status"] = "error"
+        ps["error"] = str(e)[:500]
+        ps["attempts"] = ps.get("attempts", 0) + 1
+        ps["last_attempt"] = now_kst().isoformat()
+        try:
+            left = 3 - ps["attempts"]
+            tg_send(f"❌ 게시 실패: {pid}\n{str(e)[:600]}\n" + (f"10분 뒤 자동으로 다시 시도해요 (남은 {left}회)." if left > 0
+                    else "자동 재시도를 멈췄어요. [🚀 지금 게시]를 누르거나 Claude 에게 알려주세요."))
+        except Exception:  # noqa: BLE001
+            pass
+        return False
+    ps.update(status="published", media_id=media_id, permalink=link, published_at=now_kst().isoformat())
+    ps.pop("error", None)
+    try:
+        tg_send(f"🎉 게시 완료{reason}!\n{link}")
+    except Exception:  # noqa: BLE001
+        pass
+    return True
 
 
 def post_caption(post_id):
