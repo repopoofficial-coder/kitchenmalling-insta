@@ -1,0 +1,15 @@
+<html><head><meta charset="utf-8"><style>{{ css }}
+.bg{position:absolute;inset:0}
+.bg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:640px;background:linear-gradient(180deg,rgba(20,16,15,0) 0,rgba(20,16,15,.78) 70%)}
+.pill{position:absolute;left:72px;top:72px;background:#111;color:#fff;font-size:30px;font-weight:700;padding:12px 30px;border-radius:40px}
+.t{position:absolute;left:76px;right:76px;bottom:150px;color:#fff}
+.t .sub{font-size:32px;opacity:.9;margin-bottom:14px}
+.t h1{font-size:76px;font-weight:900;line-height:1.12;letter-spacing:-0.05em}
+.t .price{margin-top:20px;font-size:36px;font-weight:700;color:#F2B8A8}
+.handle{color:#fff;font-weight:500}
+</style></head><body class="dark">
+<div class="bg">{{ image(s.image) }}</div>
+<div class="pill">{{ s.label or '오늘의 키친몰링' }}</div>
+<div class="t">{% if s.sub %}<div class="sub">{{ s.sub|rich }}</div>{% endif %}<h1>{{ s.name|rich }}</h1><div class="price">{{ s.price }}</div></div>
+<div class="handle">@kitchen.malling</div>
+</body></html>

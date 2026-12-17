@@ -90,10 +90,11 @@ def parse_info(page):
                 if offers:
                     info["in_stock"] = any("InStock" in str(o.get("availability", "")) for o in offers)
     opts = []
-    for o in re.findall(r"<option[^>]*>([^<]+)</option>", page):
-        o = html.unescape(o).strip()
-        if o and not o.startswith("-") and "선택" not in o and o not in opts:
-            opts.append(o)
+    for sel in re.findall(r'<select[^>]*id="product_option_id\d+"[^>]*>(.*?)</select>', page, re.S):
+        for o in re.findall(r"<option[^>]*>([^<]+)</option>", sel):
+            o = html.unescape(o).strip()
+            if o and not o.startswith("-") and "선택" not in o and o not in opts:
+                opts.append(o)
     info["options"] = opts[:12]
     return info
 

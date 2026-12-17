@@ -1,0 +1,20 @@
+<html><head><meta charset="utf-8"><style>{{ css }}
+.wrap{position:absolute;left:84px;right:84px;top:120px}
+.k{font-size:28px;font-weight:700;letter-spacing:.12em;color:#8a7f78;margin-bottom:18px}
+h1{font-size:64px;font-weight:900;line-height:1.15;letter-spacing:-0.05em;margin-bottom:36px}
+table{width:100%;border-collapse:collapse;font-size:31px;margin-bottom:40px}
+td{padding:18px 0;border-bottom:2px solid #d8d0c5;vertical-align:top;line-height:1.45}
+td:first-child{width:180px;color:#8a7f78;font-weight:700}
+ul{list-style:none}
+li{display:flex;gap:18px;font-size:32px;line-height:1.5;color:#333;margin-bottom:16px}
+li i{flex:none;width:40px;height:40px;border-radius:50%;background:#3B3332;color:#fff;font-style:normal;font-size:24px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:6px}
+li b{color:#111;font-weight:800}
+.shop{position:absolute;left:84px;right:84px;bottom:130px;background:#111;color:#fff;border-radius:60px;padding:28px 40px;font-size:31px;font-weight:700;text-align:center}
+.handle{color:#3B3332}
+</style></head><body class="beige">
+<div class="wrap"><div class="k">PRODUCT INFO</div><h1>{{ s.name|rich }}</h1>
+<table>{% for r in s.rows %}<tr><td>{{ r[0] }}</td><td>{{ r[1]|rich }}</td></tr>{% endfor %}</table>
+<ul>{% for it in s.points %}<li><i>✓</i><span>{{ it|rich }}</span></li>{% endfor %}</ul></div>
+<div class="shop">🛒 프로필 링크 → 키친몰링에서 '{{ s.search }}' 검색</div>
+<div class="handle">@kitchen.malling</div>
+</body></html>

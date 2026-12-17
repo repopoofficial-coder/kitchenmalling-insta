@@ -1,0 +1,12 @@
+<html><head><meta charset="utf-8"><style>{{ css }}
+.bg{position:absolute;inset:0;background:{{ s.bg or '#F4F1EC' }}}
+.fit{position:absolute;left:90px;right:90px;top:130px;bottom:{{ 330 if s.text else 150 }}px}
+.fit img{object-fit:contain !important}
+.cap{position:absolute;left:72px;right:72px;bottom:110px;background:rgba(255,255,255,.94);border-radius:26px;padding:30px 40px;font-size:33px;line-height:1.55;color:#333;box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.cap b{color:#111;font-weight:800}
+.tag{position:absolute;right:60px;top:56px;font-size:24px;font-weight:700;color:{{ '#fff' if not s.fit else '#3B3332' }};opacity:.9}
+</style></head><body>
+{% if s.fit %}<div class="bg"></div><div class="fit">{{ image(s.image) }}</div>{% else %}<div class="bg">{{ image(s.image) }}</div>{% endif %}
+<div class="tag">@kitchen.malling</div>
+{% if s.text %}<div class="cap">{{ s.text|rich }}</div>{% endif %}
+</body></html>
