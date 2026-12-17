@@ -7,7 +7,7 @@
 """
 from datetime import timedelta
 
-from common import (FEEDBACK, POSTS, git_pull, git_sync, publish_post, post_files, all_posts, env, ig_publish_carousel, load_post, load_state, now_kst,
+from common import (FEEDBACK, POSTS, git_pull, git_sync, publish_post, publish_reel_for, post_files, all_posts, env, ig_publish_carousel, load_post, load_state, now_kst,
                     post_caption, post_images, save_state, tg, tg_send)
 
 
@@ -54,6 +54,13 @@ def auto_publish_due(state):
     for p in all_posts():
         pid = p["id"]
         ps = state["posts"].get(pid, {})
+        if ps.get("status") == "published" and ps.get("reel_status") == "error" and ps.get("reel_attempts", 0) < 3:
+            last = ps.get("reel_last_attempt")
+            if not last or now - datetime.fromisoformat(last) >= timedelta(minutes=10):
+                publish_reel_for(pid, state)
+                save_state(state)
+                git_sync("state: reel retry")
+            continue
         if p.get("draft") or ps.get("status") in ("published", "held", "retired", "skipped"):
             continue
         try:

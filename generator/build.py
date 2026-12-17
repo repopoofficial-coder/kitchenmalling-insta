@@ -49,6 +49,11 @@ def build(post_path, force=False):
             Image.open(p).convert("RGB").save(j, "JPEG", quality=92, optimize=True)
             out.append(j)
         (dest / "caption.txt").write_text((Path(tmp) / post_path.stem / "caption.txt").read_text(encoding="utf-8"), encoding="utf-8")
+    try:  # 릴스용 영상 (피드에는 숨기고 릴스 탭에만 게시)
+        from reel import make_reel
+        make_reel(dest)
+    except Exception as e:  # noqa: BLE001
+        print("릴스 영상 생성 실패:", post_path.stem, e)
     stamp.write_text(sh)
     return out
 

@@ -118,6 +118,45 @@ def ig_user_id():
     raise SystemExit("IG_USER_ID 가 없습니다. 인스타그램 계정 ID를 GitHub Secrets 에 등록해 주세요.")
 
 
+def ig_publish_reel(video_path, caption, share_to_feed=False):
+    """릴스 게시 (영상 파일을 Meta 서버로 직접 업로드). share_to_feed=False 면 피드(프로필 격자)에 안 나오고 릴스 탭에만"""
+    uid = ig_user_id()
+    c = ig("POST", f"{uid}/media", media_type="REELS", upload_type="resumable", caption=caption,
+           share_to_feed="true" if share_to_feed else "false")
+    data = Path(video_path).read_bytes()
+    uri = c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{c['id']}"
+    req = urllib.request.Request(uri, data=data, method="POST", headers={
+        "Authorization": f"OAuth {env('IG_TOKEN', required=True)}", "offset": "0", "file_size": str(len(data))})
+    with urllib.request.urlopen(req, timeout=300) as r:
+        r.read()
+    ig_wait(c["id"], tries=60, delay=10)
+    media_id = ig("POST", f"{uid}/media_publish", creation_id=c["id"])["id"]
+    link = ig("GET", media_id, fields="permalink").get("permalink", "")
+    return media_id, link
+
+
+def publish_reel_for(pid, state):
+    """게시물의 릴스 버전 게시 (실패해도 본 게시물에는 영향 없음, 최대 3회)"""
+    ps = state["posts"].setdefault(pid, {})
+    video = MEDIA / pid / "reel.mp4"
+    if ps.get("reel_status") == "published" or not video.exists() or ps.get("reel_attempts", 0) >= 3:
+        return
+    try:
+        mid, link = ig_publish_reel(video, post_caption(pid))
+        ps.update(reel_status="published", reel_media_id=mid, reel_permalink=link, reel_published_at=now_kst().isoformat())
+        ps.pop("reel_error", None)
+        try:
+            tg_send(f"🎬 릴스도 올렸어요 (피드 숨김, 릴스 탭에만)\n{link}")
+        except Exception:  # noqa: BLE001
+            pass
+    except Exception as e:  # noqa: BLE001
+        ps["reel_status"] = "error"
+        ps["reel_error"] = str(e)[:400]
+        ps["reel_attempts"] = ps.get("reel_attempts", 0) + 1
+        ps["reel_last_attempt"] = now_kst().isoformat()
+        print("릴스 게시 실패:", pid, e)
+
+
 def ig_wait(container_id, tries=30, delay=5):
     for _ in range(tries):
         st = ig("GET", container_id, fields="status_code").get("status_code")
@@ -205,6 +244,7 @@ def publish_post(pid, state, reason=""):
         tg_send(f"🎉 게시 완료{reason}!\n{link}")
     except Exception:  # noqa: BLE001
         pass
+    publish_reel_for(pid, state)
     return True
 
 
