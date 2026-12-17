@@ -68,6 +68,91 @@ def build_catalog():
     print("총", len(out), "개 상품")
 
 
+def parse_info(page):
+    """상세페이지에서 텍스트 정보: 이름, 가격, 옵션(색상 등), 재고. 상세 설명은 대부분 이미지라 details 이미지로 읽는다"""
+    info = {"name": None, "price": None, "options": [], "in_stock": None}
+    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S):
+        try:
+            j = json.loads(block)
+        except ValueError:
+            continue
+        nodes = j if isinstance(j, list) else j.get("@graph", [j])
+        for n in nodes:
+            if n.get("@type") in ("Product", "ProductGroup"):
+                info["name"] = info["name"] or n.get("name")
+                offers = []
+                for v in n.get("hasVariant", []) or [n]:
+                    o = v.get("offers") or {}
+                    offers += o if isinstance(o, list) else [o]
+                prices = [o.get("price") for o in offers if o.get("price") is not None]
+                if prices:
+                    info["price"] = min(prices)
+                if offers:
+                    info["in_stock"] = any("InStock" in str(o.get("availability", "")) for o in offers)
+    opts = []
+    for o in re.findall(r"<option[^>]*>([^<]+)</option>", page):
+        o = html.unescape(o).strip()
+        if o and not o.startswith("-") and "선택" not in o and o not in opts:
+            opts.append(o)
+    info["options"] = opts[:12]
+    return info
+
+
+def detail_pages(no, width=720, max_h=3000, limit=14):
+    """상세 이미지(글자 포함)를 읽기 좋은 크기로 이어붙여 catalog/details/<번호>_<n>.jpg 로 저장 — 상품 설명 작성용"""
+    import io
+    from concurrent.futures import ThreadPoolExecutor
+    from PIL import Image
+    d = product_images(no)
+
+    def load(u):
+        try:
+            req = urllib.request.Request(u, headers=UA)
+            im = Image.open(io.BytesIO(urllib.request.urlopen(req, timeout=20).read())).convert("RGB")
+            return im.resize((width, int(im.height * width / im.width)))
+        except Exception:  # noqa: BLE001
+            return None
+    with ThreadPoolExecutor(8) as ex:
+        ims = [i for i in ex.map(load, d["detail"][:limit]) if i is not None]
+    out_dir = CAT / "details"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for old in out_dir.glob(f"{no}_*.jpg"):
+        old.unlink()
+    page, h, n = [], 0, 0
+
+    def flush():
+        nonlocal page, h, n
+        if not page:
+            return
+        canvas = Image.new("RGB", (width, h), "white")
+        y = 0
+        for im in page:
+            canvas.paste(im, (0, y))
+            y += im.height
+        n += 1
+        canvas.save(out_dir / f"{no}_{n}.jpg", quality=72)
+        page, h = [], 0
+    for im in ims:
+        while im.height > max_h:  # 아주 긴 이미지는 잘라서
+            flush()
+            page, h = [im.crop((0, 0, width, max_h))], max_h
+            flush()
+            im = im.crop((0, max_h, width, im.height))
+        if h + im.height > max_h:
+            flush()
+        page.append(im)
+        h += im.height
+    flush()
+    return n
+
+
+def prune_details(days=45):
+    import time as _t
+    for f in (CAT / "details").glob("*.jpg"):
+        if _t.time() - f.stat().st_mtime > days * 86400:
+            f.unlink()
+
+
 def product_images(no, refresh=False):
     """상품 이미지 {"main": 대표/추가 큰 이미지(글자 없는 상품컷), "detail": 상세페이지 이미지(연출컷, 글자 포함 가능)}"""
     f = CAT / "images" / f"{no}.json"
@@ -83,7 +168,7 @@ def product_images(no, refresh=False):
     for u in re.findall(r'(https?://[^"\'\s]*imghost\.cafe24\.com/[^"\'\s]+\.(?:jpg|jpeg|png))', page):
         if u not in detail:
             detail.append(u)
-    d = {"main": main, "detail": detail}
+    d = {"main": main, "detail": detail, "info": parse_info(page)}
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
     return d
@@ -127,7 +212,10 @@ if __name__ == "__main__":
     if len(sys.argv) > 1:
         for a in sys.argv[1:]:
             d = product_images(int(a), refresh=True)
-            print(a, len(d["main"]), len(d["detail"]), flush=True)
+            print(a, len(d["main"]), len(d["detail"]), d["info"], flush=True)
             contact_sheet(int(a))
+            print("  details pages:", detail_pages(int(a)), flush=True)
     else:
         build_catalog()
+        if (CAT / "details").exists():
+            prune_details()

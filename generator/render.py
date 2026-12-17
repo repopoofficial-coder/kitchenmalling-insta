@@ -37,6 +37,7 @@ def fetch_remote(img):
     if "product" in img:
         from catalog import product_images
         d = product_images(int(img["product"]))
+        d.setdefault("detail", [])
         kind, idx = ("detail", img["d"]) if "d" in img else ("main", img.get("i", 0))
         urls = d[kind]
         if not urls:
