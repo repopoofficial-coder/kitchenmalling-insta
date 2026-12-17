@@ -166,7 +166,7 @@ def product_images(no, refresh=False):
         u = absurl(u)
         if u not in main:
             main.append(u)
-    for u in re.findall(r'(https?://[^"\'\s]*imghost\.cafe24\.com/[^"\'\s]+\.(?:jpg|jpeg|png))', page):
+    for u in re.findall(r'(https?://[^"\'\s]*(?:imghost|openhost)\.cafe24\.com/[^"\'\s]+\.(?:jpg|jpeg|png))', page):
         if u not in detail:
             detail.append(u)
     d = {"main": main, "detail": detail, "info": parse_info(page)}
