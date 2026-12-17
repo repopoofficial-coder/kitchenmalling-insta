@@ -7,23 +7,22 @@
   "https://www.kitchenmalling.com/web/product/extra/big/202612/1e0e729d80ffe6a17532ecb24ec72540.jpg",
   "https://www.kitchenmalling.com/web/product/extra/big/202612/abe5dfb55f1e6f9f096ceb9e3ef0ca83.jpg"
  ],
- "detail": [],
+ "detail": [
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6520_01.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6520_02.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6520_03.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6520_04.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6520_05.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6520_06.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6520_07.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6520_08.jpg"
+ ],
  "info": {
   "name": "늘 제비꽃 국산 백자 도자기 수저통 2type 택1",
   "price": 28000,
   "options": [
    "일자 수저통",
-   "삼각 수저통",
-   "설화",
-   "봄꽃",
-   "겨울꽃",
-   "푸른민들레",
-   "수국",
-   "민들레",
-   "라벤더",
-   "인터넷뱅킹 바로가기",
-   "국민은행",
-   "NH 농협"
+   "삼각 수저통"
   ],
   "in_stock": true
  }

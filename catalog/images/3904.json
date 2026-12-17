@@ -8,24 +8,20 @@
   "https://www.kitchenmalling.com/web/product/extra/big/202611/0b988389bef77d8985947f1a4202c313.jpg",
   "https://www.kitchenmalling.com/web/product/extra/big/202611/5a9a822aa2c829a12e95bd2df165cb07.jpg"
  ],
- "detail": [],
+ "detail": [
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6502_01.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6502_02.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6502_03.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6502_04.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6502_05.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6502_06.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6502_07.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6502_08.jpg"
+ ],
  "info": {
   "name": "이츠 쿠앤크 도자기 타원볼 26cm 1p",
   "price": 36800,
-  "options": [
-   "인터넷뱅킹 바로가기",
-   "국민은행",
-   "NH 농협",
-   "씨티은행",
-   "신한은행",
-   "기업은행",
-   "하나은행",
-   "제일은행",
-   "우리은행",
-   "수협은행",
-   "산업은행",
-   "부산은행"
-  ],
+  "options": [],
   "in_stock": true
  }
 }

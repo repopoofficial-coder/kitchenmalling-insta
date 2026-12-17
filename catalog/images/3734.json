@@ -7,23 +7,28 @@
   "https://www.kitchenmalling.com/web/product/extra/big/202607/e6afd9546afe441ae6cad7ae3ffe2f73.jpg",
   "https://www.kitchenmalling.com/web/product/extra/big/202607/eedf5866f57b298517dc7f69e88a8e46.jpg"
  ],
- "detail": [],
+ "detail": [
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6230_01.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6230_02.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6230_03.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6230_04.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6230_05.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6230_06.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6230_07.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6230_08.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6230_09.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6230_10.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6230_11.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6230_12.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6230_13.jpg"
+ ],
  "info": {
   "name": "다흐 일러스트 내열유리 물병 1.3L 3type 택1",
   "price": 15900,
   "options": [
    "하슬라",
    "체리블라썸",
-   "애니멀프렌즈",
-   "인터넷뱅킹 바로가기",
-   "국민은행",
-   "NH 농협",
-   "씨티은행",
-   "신한은행",
-   "기업은행",
-   "하나은행",
-   "제일은행",
-   "우리은행"
+   "애니멀프렌즈"
   ],
   "in_stock": true
  }

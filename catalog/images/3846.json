@@ -6,23 +6,24 @@
   "https://www.kitchenmalling.com/web/product/extra/big/202610/2902200b3e17d059e3169782d44c88a6.jpg",
   "https://www.kitchenmalling.com/web/product/extra/big/202610/a0df384ea736a2780549100fd40a7d5a.jpg"
  ],
- "detail": [],
+ "detail": [
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6511_01.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6511_02.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6511_03.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6511_04.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6511_05.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6511_06.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6511_07.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6511_08.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6511_09.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6511_10.jpg"
+ ],
  "info": {
   "name": "아이다 노르딕 한식 수저 세트 2color 택1",
   "price": 11700,
   "options": [
    "블랙 세트",
-   "화이트 세트",
-   "1.디너 스푼",
-   "2.디너 포크",
-   "3.디너 나이프",
-   "4.젓가락",
-   "5.티스푼",
-   "6.티포크",
-   "블랙",
-   "화이트",
-   "인터넷뱅킹 바로가기",
-   "국민은행"
+   "화이트 세트"
   ],
   "in_stock": true
  }

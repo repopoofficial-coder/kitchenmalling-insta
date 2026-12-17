@@ -4,24 +4,24 @@
   "https://www.kitchenmalling.com/web/product/extra/big/202608/986bd87818ec393a614ad02aa292ca11.jpg",
   "https://www.kitchenmalling.com/web/product/extra/big/202608/ea643e3c5333877dcd9481b3844dc22b.jpg"
  ],
- "detail": [],
+ "detail": [
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6319_01.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6319_02.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6319_03.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6319_04.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6319_05.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6319_06.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6319_07.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6319_08.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6319_09.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6319_10.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6319_11.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6319_12.jpg"
+ ],
  "info": {
   "name": "올리브 우드 뉴 조리도구 뒤집개 5p 세트",
   "price": 66500,
-  "options": [
-   "인터넷뱅킹 바로가기",
-   "국민은행",
-   "NH 농협",
-   "씨티은행",
-   "신한은행",
-   "기업은행",
-   "하나은행",
-   "제일은행",
-   "우리은행",
-   "수협은행",
-   "산업은행",
-   "부산은행"
-  ],
+  "options": [],
   "in_stock": true
  }
 }

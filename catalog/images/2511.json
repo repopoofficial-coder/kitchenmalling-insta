@@ -2,7 +2,25 @@
  "main": [
   "https://www.kitchenmalling.com/web/product/big/202312/202f55f81d8d55d19e9ebd90e24ac126.jpg"
  ],
- "detail": [],
+ "detail": [
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A4431_1_01.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A4431_1_02.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A4431_1_03.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A4431_1_04.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A4431_1_05.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A4431_1_06.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A4431_1_07.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A4431_1_08.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A4431_1_09.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A4431_1_10.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A4431_2_01.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A4431_2_02.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A4431_2_03.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A4431_2_04.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A4431_2_05.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A4431_2_06.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A4431_2_07.jpg"
+ ],
  "info": {
   "name": "셰프와인 프로방스 IH 인덕션 냄비 6종 1p",
   "price": 32200,
@@ -12,13 +30,7 @@
    "편수냄비 16cm",
    "양수냄비 20cm",
    "양수냄비 24cm",
-   "곰솥냄비 26cm",
-   "인터넷뱅킹 바로가기",
-   "국민은행",
-   "NH 농협",
-   "씨티은행",
-   "신한은행",
-   "기업은행"
+   "곰솥냄비 26cm"
   ],
   "in_stock": true
  }

@@ -9,24 +9,20 @@
   "https://www.kitchenmalling.com/web/product/extra/big/202612/8192592762f5019cb21a1ca0c7d9fbea.jpg",
   "https://www.kitchenmalling.com/web/product/extra/big/202612/bd16af3be5e11853445a8ee32b28d8a9.jpg"
  ],
- "detail": [],
+ "detail": [
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6519_01.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6519_02.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6519_03.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6519_04.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6519_05.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6519_06.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6519_07.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6519_08.jpg"
+ ],
  "info": {
   "name": "늘 제비꽃 국산 백자 도자기 1인 다기 세트",
   "price": 25500,
-  "options": [
-   "인터넷뱅킹 바로가기",
-   "국민은행",
-   "NH 농협",
-   "씨티은행",
-   "신한은행",
-   "기업은행",
-   "하나은행",
-   "제일은행",
-   "우리은행",
-   "수협은행",
-   "산업은행",
-   "부산은행"
-  ],
+  "options": [],
   "in_stock": true
  }
 }
