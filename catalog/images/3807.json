@@ -5,5 +5,24 @@
   "https://www.kitchenmalling.com/web/product/extra/big/202610/238947abccac6e7c189b8f76790aa0ac.jpg",
   "https://www.kitchenmalling.com/web/product/extra/big/202610/867a752269320b08bb6a7a0586febd35.jpg"
  ],
- "detail": []
+ "detail": [],
+ "info": {
+  "name": "아이다 노르딕 도자기 타원 접시 9인치 2color 택1",
+  "price": 15300,
+  "options": [
+   "화이트",
+   "오트밀",
+   "6인치",
+   "7인치",
+   "9인치",
+   "10인치",
+   "4인치",
+   "인터넷뱅킹 바로가기",
+   "국민은행",
+   "NH 농협",
+   "씨티은행",
+   "신한은행"
+  ],
+  "in_stock": true
+ }
 }

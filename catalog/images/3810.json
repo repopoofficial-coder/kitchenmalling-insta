@@ -5,5 +5,24 @@
   "https://www.kitchenmalling.com/web/product/extra/big/202610/54ee1aa9c40e9687995cc76e3f8b33e3.jpg",
   "https://www.kitchenmalling.com/web/product/extra/big/202610/8c97a955616113d90c942047648fd280.jpg"
  ],
- "detail": []
+ "detail": [],
+ "info": {
+  "name": "아이다 노르딕 도자기 머그 350ml 2color 택1",
+  "price": 9900,
+  "options": [
+   "화이트",
+   "오트밀",
+   "베이지",
+   "그레이",
+   "블랙",
+   "그레인",
+   "로지",
+   "디아트",
+   "1p",
+   "포그",
+   "머스타드",
+   "웜우드"
+  ],
+  "in_stock": true
+ }
 }

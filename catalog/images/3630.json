@@ -3,5 +3,24 @@
   "https://www.kitchenmalling.com/web/product/big/202604/dcd20e8417c0534675b0cf3a0484970c.jpg",
   "https://www.kitchenmalling.com/web/product/extra/big/202604/edf87f297ed5b343946ac23d5b61d420.jpg"
  ],
- "detail": []
+ "detail": [],
+ "info": {
+  "name": "이츠 뚜껑 양념 종지 홈 트레이 포함 세트 4p 2color 택1",
+  "price": 18500,
+  "options": [
+   "블루세트",
+   "오색세트",
+   "인터넷뱅킹 바로가기",
+   "국민은행",
+   "NH 농협",
+   "씨티은행",
+   "신한은행",
+   "기업은행",
+   "하나은행",
+   "제일은행",
+   "우리은행",
+   "수협은행"
+  ],
+  "in_stock": true
+ }
 }

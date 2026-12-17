@@ -2,5 +2,24 @@
  "main": [
   "https://www.kitchenmalling.com/web/product/big/202112/954e1391d9b74e715c27591cb4a37871.jpg"
  ],
- "detail": []
+ "detail": [],
+ "info": {
+  "name": "메이트 스테인레스 프라이팬 정리대",
+  "price": 19900,
+  "options": [
+   "인터넷뱅킹 바로가기",
+   "국민은행",
+   "NH 농협",
+   "씨티은행",
+   "신한은행",
+   "기업은행",
+   "하나은행",
+   "제일은행",
+   "우리은행",
+   "수협은행",
+   "산업은행",
+   "부산은행"
+  ],
+  "in_stock": true
+ }
 }

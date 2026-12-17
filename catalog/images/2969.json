@@ -15,5 +15,24 @@
   "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A5118_10.jpg",
   "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A5118_11.jpg",
   "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A5118_12.jpg"
- ]
+ ],
+ "info": {
+  "name": "노리 스트라이프 내열유리 컵 유리잔 4size 택1",
+  "price": 3200,
+  "options": [
+   "언더 300ml 1p",
+   "언더 420ml 1p",
+   "하이 430ml 1p",
+   "하이 500ml 1p",
+   "인터넷뱅킹 바로가기",
+   "국민은행",
+   "NH 농협",
+   "씨티은행",
+   "신한은행",
+   "기업은행",
+   "하나은행",
+   "제일은행"
+  ],
+  "in_stock": true
+ }
 }

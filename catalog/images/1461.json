@@ -1,0 +1,34 @@
+{
+ "main": [
+  "https://www.kitchenmalling.com/web/product/big/202112/34fa40205144e032dd4744a913730b00.jpg"
+ ],
+ "detail": [
+  "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A2296_01.jpg",
+  "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A2296_02.jpg",
+  "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A2296_03.jpg",
+  "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A2296_04.jpg",
+  "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A2296_05.jpg",
+  "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A2296_06.jpg",
+  "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A2296_07.jpg",
+  "https://kitchenmalling.imghost.cafe24.com/kitchenm/A/A2296_08.jpg"
+ ],
+ "info": {
+  "name": "이든 백자 3인 다기세트 5p",
+  "price": 69500,
+  "options": [
+   "230ml세트",
+   "400ml세트",
+   "인터넷뱅킹 바로가기",
+   "국민은행",
+   "NH 농협",
+   "씨티은행",
+   "신한은행",
+   "기업은행",
+   "하나은행",
+   "제일은행",
+   "우리은행",
+   "수협은행"
+  ],
+  "in_stock": true
+ }
+}

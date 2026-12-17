@@ -1,0 +1,28 @@
+{
+ "main": [
+  "https://www.kitchenmalling.com/web/product/big/202611/80d9dffc6f3cebd35c9798a6a3f28621.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202611/a1bdcb0a4b0865b0f0385c08fc8ccded.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202611/f5c96e68420fc880c9664204cc12918a.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202611/9c2b001c1dcd5a08a71de6e80987436c.jpg"
+ ],
+ "detail": [],
+ "info": {
+  "name": "시라쿠스 메이플 코지믹스 메인 원형 접시 27cm 7color 택1",
+  "price": 21900,
+  "options": [
+   "화이트",
+   "라인블루",
+   "라인 브라운",
+   "코지그레이",
+   "코지그린",
+   "코지레드",
+   "코지블루",
+   "코지 그레이",
+   "코지 그린",
+   "코지 레드",
+   "코지 블루",
+   "라인 블루"
+  ],
+  "in_stock": true
+ }
+}

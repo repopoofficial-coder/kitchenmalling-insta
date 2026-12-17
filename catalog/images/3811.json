@@ -1,0 +1,27 @@
+{
+ "main": [
+  "https://www.kitchenmalling.com/web/product/big/202610/929da60858a506030bdc51cd5e48021e.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202610/c2aaa5d8fc85a4f9b77bf05544fcc711.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202610/0ddcc8cef6ca2e578cc8bab0a71309c2.jpg"
+ ],
+ "detail": [],
+ "info": {
+  "name": "아이다 노르딕 도자기 카페라떼잔, 커피잔 280ml 2color 택1",
+  "price": 16800,
+  "options": [
+   "화이트",
+   "오트밀",
+   "무광블랙",
+   "유광그레이",
+   "유광화이트",
+   "다크브라운",
+   "카키브라운",
+   "베이지",
+   "그레이블루",
+   "베이지세트",
+   "그레이세트",
+   "차콜"
+  ],
+  "in_stock": true
+ }
+}

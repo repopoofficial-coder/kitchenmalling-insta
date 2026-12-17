@@ -5,5 +5,24 @@
   "https://www.kitchenmalling.com/web/product/extra/big/202606/a3ccbf164e74bfbdc4a3d44d3cfdd53c.jpg",
   "https://www.kitchenmalling.com/web/product/extra/big/202606/be16aa4bfe713af35f18f1341205952c.jpg"
  ],
- "detail": []
+ "detail": [],
+ "info": {
+  "name": "이츠 쿨 디너 304 스텐 커트러리 3p 세트",
+  "price": 11700,
+  "options": [
+   "디저트 스푼",
+   "디저트 포크",
+   "디너 스푼",
+   "디너 포크",
+   "디너 나이프",
+   "인터넷뱅킹 바로가기",
+   "국민은행",
+   "NH 농협",
+   "씨티은행",
+   "신한은행",
+   "기업은행",
+   "하나은행"
+  ],
+  "in_stock": true
+ }
 }

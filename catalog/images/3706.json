@@ -4,5 +4,24 @@
   "https://www.kitchenmalling.com/web/product/extra/big/202606/a3457e492fecd56e4dac7a0f4a90880e.jpg",
   "https://www.kitchenmalling.com/web/product/extra/big/202606/03a8351055fea7914a0e86583dafd2c6.jpg"
  ],
- "detail": []
+ "detail": [],
+ "info": {
+  "name": "미뉴엣 빈티지 타원 접시 2size 택1",
+  "price": 20800,
+  "options": [
+   "28cm",
+   "31.5cm (+2,100원)",
+   "16cm",
+   "19.5cm (+5,600원)",
+   "22cm (+7,400원)",
+   "27cm (+15,000원)",
+   "20.5cm",
+   "25cm (+9,600원)",
+   "25cm",
+   "30.5cm (+9,100원)",
+   "21.5cm",
+   "28cm (+8,000원)"
+  ],
+  "in_stock": true
+ }
 }
