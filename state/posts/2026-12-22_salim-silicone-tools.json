@@ -1,6 +1,13 @@
 {
-  "status": "sent",
+  "status": "published",
   "sent_at": "2026-12-22T09:36:23.243080+09:00",
   "message_id": 133,
-  "blog_mailed": "2026-12-22T09:36:32.397522+09:00"
+  "blog_mailed": "2026-12-22T09:36:32.397522+09:00",
+  "media_id": "17953185195359053",
+  "permalink": "https://www.instagram.com/p/DhPykX6Erun/",
+  "published_at": "2026-12-22T19:01:22.407811+09:00",
+  "reel_status": "published",
+  "reel_media_id": "18131320774901683",
+  "reel_permalink": "https://www.instagram.com/reel/DhPymXMo52q/",
+  "reel_published_at": "2026-12-22T19:02:02.578128+09:00"
 }
