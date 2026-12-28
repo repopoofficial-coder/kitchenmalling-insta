@@ -91,6 +91,7 @@ def render(post_path, out_dir):
     env.filters["rich"] = rich
     env.globals["mascot"] = lambda n, e="happy", s=400: Markup(mascot(n, e, s))
     env.globals["image"] = lambda img: image_tag(img, post_path.parent)
+    env.globals["svgfile"] = lambda rel: Markup((HERE.parent / rel).read_text(encoding="utf-8"))
     base_css = (HERE / "templates" / "base.css").read_text(encoding="utf-8")
 
     out_dir = Path(out_dir) / post_path.stem

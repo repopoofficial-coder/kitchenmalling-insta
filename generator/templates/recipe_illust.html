@@ -1,0 +1,24 @@
+<html><head><meta charset="utf-8"><style>{{ css }}
+body{background:#FBF7F0;font-family:'Nanum Pen Script','NanumPen','나눔손글씨 펜','Noto Sans CJK KR',sans-serif;color:#3B3332}
+.paper{position:absolute;inset:0;opacity:.35;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .35  0 0 0 .25 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+h1{position:absolute;left:70px;top:56px;font-size:84px;font-weight:400;letter-spacing:0}
+.st{position:absolute;left:70px;top:182px;display:flex;align-items:center;gap:18px}
+.st .n{width:62px;height:62px;border-radius:50%;background:#D9483B;color:#fff;font-size:48px;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans CJK KR';font-weight:900;font-size:36px}
+.st .t{font-size:66px;color:#D9483B}
+.body{position:absolute;left:74px;right:80px;top:270px;font-size:52px;line-height:1.3}
+.body b{font-weight:400;background:linear-gradient(transparent 60%,#FFD9C9 60%)}
+.ill{position:absolute;left:80px;top:470px;width:920px;height:800px}
+.ill svg{width:100%;height:100%}
+.sfx{position:absolute;font-size:62px;transform:rotate(-8deg)}
+.handle{font-family:'Noto Sans CJK KR';color:#3B3332;bottom:40px}
+.page{position:absolute;right:70px;top:80px;font-size:44px;color:#9a8f88}
+</style></head><body>
+<div class="paper"></div>
+<h1>{ {{ s.title }} }</h1>
+{% if s.page %}<div class="page">{{ s.page }}</div>{% endif %}
+<div class="st"><div class="n">{{ s.n }}</div><div class="t">{{ s.step }}</div></div>
+<div class="body">{{ s.body|rich }}</div>
+<div class="ill">{{ svgfile(s.svg) }}</div>
+{% for x in s.sfx or [] %}<div class="sfx" style="left:{{x[1]}}px;top:{{x[2]}}px">{{ x[0] }}</div>{% endfor %}
+<div class="handle">@kitchen.malling</div>
+</body></html>
