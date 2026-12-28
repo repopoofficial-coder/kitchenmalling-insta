@@ -30,20 +30,15 @@
       "expr": "happy"
     },
     {
-      "type": "recipe_card",
+      "type": "recipe_photo",
       "label": "SNS 화제 레시피 #1",
       "title": "딸기 이튼 메스",
       "chips": [
-        "재료 4개",
         "5분",
         "불 없이"
       ],
-      "image": {
-        "url": "https://images.pexels.com/photos/9500884/pexels-photo-9500884.jpeg?auto=compress&cs=tinysrgb&w=1200",
-        "pos": "center"
-      },
-      "credit": "예시 사진 · Pexels",
-      "serving": "1인분 · 디저트볼 1개",
+      "credit": "사진은 예시 이미지 · Pexels",
+      "serving": "1인분",
       "items": [
         [
           "딸기",
@@ -63,13 +58,42 @@
         ]
       ],
       "steps": [
-        "딸기 절반은 **4등분**, 절반은 포크로 **대충 으깨기**",
-        "차가운 생크림+설탕을 **뿔이 살짝 휘는 정도**까지 휘핑",
-        "머랭쿠키는 손으로 **큼직하게** 부수기",
-        "그릇에 번갈아 담고 **두세 번만** 휘휘 섞기",
-        "머랭이 눅눅해지기 전에 **바로 먹기!**"
-      ],
-      "tip": "생크림은 휘핑 직전까지 **냉장고에 차갑게** 두세요"
+        {
+          "text": "딸기 절반은 **4등분**,\n절반은 포크로 **대충 으깨기**",
+          "image": {
+            "url": "https://images.pexels.com/photos/31131851/pexels-photo-31131851.jpeg?auto=compress&cs=tinysrgb&w=600",
+            "pos": "center"
+          }
+        },
+        {
+          "text": "**차가운** 생크림+설탕을\n**뿔이 살짝 휘는 정도**까지 휘핑",
+          "image": {
+            "url": "https://images.pexels.com/photos/6641182/pexels-photo-6641182.jpeg?auto=compress&cs=tinysrgb&w=600",
+            "pos": "center"
+          }
+        },
+        {
+          "text": "머랭쿠키는 손으로\n**큼직하게** 부수기",
+          "image": {
+            "url": "https://images.pexels.com/photos/14976528/pexels-photo-14976528.jpeg?auto=compress&cs=tinysrgb&w=600",
+            "pos": "center"
+          }
+        },
+        {
+          "text": "그릇에 번갈아 담고\n**두세 번만** 휘휘 섞기",
+          "image": {
+            "url": "https://images.pexels.com/photos/9500884/pexels-photo-9500884.jpeg?auto=compress&cs=tinysrgb&w=600",
+            "pos": "center"
+          }
+        },
+        {
+          "text": "머랭이 눅눅해지기 전에\n**바로 먹기!**",
+          "image": {
+            "url": "https://images.pexels.com/photos/4505656/pexels-photo-4505656.jpeg?auto=compress&cs=tinysrgb&w=600",
+            "pos": "center"
+          }
+        }
+      ]
     },
     {
       "type": "recipe_dish",
@@ -94,8 +118,32 @@
     {
       "slide": 2,
       "source": "Pexels",
-      "page": "https://www.pexels.com/photo/close-up-shot-of-a-dessert-with-strawberry-in-a-clear-glass-9500884/",
-      "license": "Pexels License (상업적 사용 가능, 출처 표기 의무 없음)"
+      "page": "https://www.pexels.com/photo/31131851/",
+      "license": "Pexels License"
+    },
+    {
+      "slide": 2,
+      "source": "Pexels",
+      "page": "https://www.pexels.com/photo/6641182/",
+      "license": "Pexels License"
+    },
+    {
+      "slide": 2,
+      "source": "Pexels",
+      "page": "https://www.pexels.com/photo/14976528/",
+      "license": "Pexels License"
+    },
+    {
+      "slide": 2,
+      "source": "Pexels",
+      "page": "https://www.pexels.com/photo/9500884/",
+      "license": "Pexels License"
+    },
+    {
+      "slide": 2,
+      "source": "Pexels",
+      "page": "https://www.pexels.com/photo/4505656/",
+      "license": "Pexels License"
     }
   ]
 }
