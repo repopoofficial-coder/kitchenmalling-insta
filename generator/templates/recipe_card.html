@@ -26,7 +26,7 @@ h1{position:absolute;left:72px;right:72px;top:110px;font-size:64px;font-weight:9
 <div class="photo">{{ image(s.image) }}</div>
 {% if s.credit %}<div class="credit">{{ s.credit }}</div>{% endif %}
 <div class="ing"><h2>재료</h2><div class="sub">{{ s.serving }}</div>
-{% for it in s.items %}<div class="row"><b>{{ it[0] }}</b><span>{{ it[1] }}</span></div>{% endfor %}</div>
+{% for it in s['items'] %}<div class="row"><b>{{ it[0] }}</b><span>{{ it[1] }}</span></div>{% endfor %}</div>
 <div class="steps">{% for st in s.steps %}<div class="step"><div class="n">{{ loop.index }}</div><div class="t">{{ st|rich }}</div></div>{% endfor %}</div>
 {% if s.tip %}<div class="tip">💡 {{ s.tip|rich }}</div>{% endif %}
 <div class="handle">@kitchen.malling</div>
