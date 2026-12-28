@@ -1,0 +1,18 @@
+<html><head><meta charset="utf-8"><style>{{ css }}
+.wrap{position:absolute;left:84px;right:84px;top:140px}
+h1{font-size:76px;font-weight:900;letter-spacing:-0.05em;margin-bottom:12px}
+.sub{font-size:30px;color:#8a7f78;margin-bottom:46px}
+ul{list-style:none;background:#fff;border-radius:28px;padding:20px 44px;box-shadow:0 6px 20px rgba(0,0,0,.05)}
+li{display:flex;justify-content:space-between;font-size:38px;padding:24px 0;border-bottom:2px dashed #e2dbd2}
+li:last-child{border-bottom:none}
+li b{font-weight:800}li span{color:#8a7f78}
+.note{margin-top:34px;font-size:30px;line-height:1.6;color:#555}
+.mas{position:absolute;right:70px;bottom:120px;width:260px;height:260px}
+</style></head><body class="light">
+<div class="wrap">{% with color='#222', dot='#fff' %}{% include '_bubble.html' %}{% endwith %}
+<h1>{{ s.title or '재료' }}</h1><div class="sub">{{ s.sub|rich }}</div>
+<ul>{% for r in s['items'] %}<li><b>{{ r[0] }}</b><span>{{ r[1] }}</span></li>{% endfor %}</ul>
+{% if s.note %}<div class="note">{{ s.note|rich }}</div>{% endif %}</div>
+<div class="mas sticker">{{ mascot(s.mascot or 'pot', s.expr or 'happy', 260) }}</div>
+<div class="handle">@kitchen.malling</div>
+</body></html>

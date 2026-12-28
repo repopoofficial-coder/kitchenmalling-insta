@@ -1,0 +1,14 @@
+<html><head><meta charset="utf-8"><style>{{ css }}
+.wrap{position:absolute;left:84px;right:84px;top:140px}
+h1{font-size:72px;font-weight:900;letter-spacing:-0.05em;margin-bottom:44px}
+.step{display:flex;gap:30px;margin-bottom:46px}
+.n{flex:none;width:84px;height:84px;border-radius:50%;background:#F2B8A8;color:#111;font-size:44px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.t b{font-size:40px;font-weight:900;display:block;margin:10px 0 10px;letter-spacing:-0.03em}
+.t p{font-size:32px;line-height:1.6;color:#555}
+.t p b{display:inline;font-size:inherit;margin:0;color:#111;font-weight:800}
+</style></head><body class="light">
+<div class="wrap">{% with color='#222', dot='#fff' %}{% include '_bubble.html' %}{% endwith %}
+<h1>{{ s.title or '만드는 법' }}</h1>
+{% for st in s.steps %}<div class="step"><div class="n">{{ st.n }}</div><div class="t"><b>{{ st.title }}</b><p>{{ st.body|rich }}</p></div></div>{% endfor %}</div>
+<div class="handle">@kitchen.malling</div>
+</body></html>
