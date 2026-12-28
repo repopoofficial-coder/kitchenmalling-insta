@@ -56,7 +56,7 @@ GitHub Actions(`build-media.yml`)가 홈페이지 사진을 받아 카드뉴스 
 - 사람 얼굴·초상화가 보이는 사진은 쓰지 않는다 (손만 나온 연출컷은 괜찮음).
 
 ## 4-3. SNS 화제 레시피 4장
-`recipe_cover`(`label`,`trend` 한 줄,`title` 2줄,`chips`[3],`image` 자사몰 그릇 연출컷,`mascot`) → `recipe_card`(**레시피 전체를 1장에**: `label`,`title`,`chips`,`image` 요리 예시 사진,`credit` "예시 사진 · Pexels",`serving`,`items`[[재료,양]] 4~6개,`steps`[문장] 4~5개(한 줄씩, 25자 안팎),`tip` 한 줄) → `recipe_dish`(어울리는 자사몰 그릇: `title`,`image`,`name`,`price`,`why` 3줄) → `cta`
+`recipe_cover`(`label`,`trend` 한 줄,`title` 2줄,`chips`[3],`image` 자사몰 그릇 연출컷,`mascot`) → `recipe_photo`(**레시피 전체를 1장에, 단계마다 예시 사진**: `label`,`title`,`chips`[2],`credit` "사진은 예시 이미지 · Pexels",`serving`,`items`[[재료,양]] 4~6개,`steps`[{`text` 2줄(줄당 15자 안팎, \n 으로 나눔),`image` {"url"}}] 4~5개 — 단계 동작과 비슷한 무료 사진(재료 손질·휘핑·완성 등), 맞는 사진이 없으면 그 단계는 완성 사진이나 재료 사진으로) 또는 `recipe_card`(단계 사진을 못 구할 때, 완성 사진 1장: `label`,`title`,`chips`,`image` 요리 예시 사진,`credit` "예시 사진 · Pexels",`serving`,`items`[[재료,양]] 4~6개,`steps`[문장] 4~5개(한 줄씩, 25자 안팎),`tip` 한 줄) → `recipe_dish`(어울리는 자사몰 그릇: `title`,`image`,`name`,`price`,`why` 3줄) → `cta`
 - 주제 고르기: 그달 WebSearch 로 최근 1~3개월 SNS에서 화제가 된, 집에서 만들 수 있는 메뉴. 계절·제철 재료 우선. 특정 브랜드 가공식품만으로 만드는 조합은 피한다.
 - 레시피 문장은 **직접 쓴다** (블로그·영상의 문장을 베끼지 않는다). 양·시간은 일반적으로 알려진 범위로, 위험한 조리는 주의 문구.
 - 요리 예시 사진: **Pexels(pexels.com) 또는 Unsplash(unsplash.com, Unsplash+ 유료 사진 제외)의 무료 라이선스 사진만**. WebFetch 로 검색 페이지(예: pexels.com/search/<영문 메뉴명>/)를 읽어 사진 주소를 고르고 `{"url": "https://images.pexels.com/photos/<번호>/pexels-photo-<번호>.jpeg?auto=compress&cs=tinysrgb&w=1200"}` 로 넣는다. 사람 얼굴·브랜드 로고·글자가 보이는 사진, 위키미디어 등 출처 표기·동일조건 라이선스 사진, 레시피 블로그·SNS 사진은 쓰지 않는다. 빌드 후 실제 사진이 메뉴와 맞는지 꼭 확인. 게시물 JSON `credits` 에 사진 페이지 주소를 남기고 캡션에 "레시피 장 사진은 예시 이미지(Pexels)예요" 한 줄.
