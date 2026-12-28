@@ -28,6 +28,7 @@ jobs:
       - name: 이미지 생성
         run: python generator/build.py ${{ github.event.inputs.all == 'yes' && '--all' || '' }}
       - name: 커밋
+        if: success() || failure()
         run: |
           git config user.name "kitchenmalling-bot"
           git config user.email "bot@users.noreply.github.com"

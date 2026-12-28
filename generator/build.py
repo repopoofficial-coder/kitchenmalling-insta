@@ -31,10 +31,22 @@ def source_hash(post_path):
     return h.hexdigest()
 
 
+def already_published(post_path):
+    """이미 인스타에 올라간 게시물은 템플릿이 바뀌어도 다시 만들지 않는다"""
+    import json
+    s = ROOT / "state" / "posts" / (Path(post_path).stem + ".json")
+    try:
+        return json.loads(s.read_text(encoding="utf-8")).get("status") == "published"
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def build(post_path, force=False):
     post_path = Path(post_path)
     dest = MEDIA / post_path.stem
     stamp = dest / ".source_hash"
+    if not force and any(dest.glob("*.jpg")) and already_published(post_path):
+        return []
     sh = source_hash(post_path)
     if not force and stamp.exists() and stamp.read_text().strip() == sh and any(dest.glob("*.jpg")):
         return []
@@ -63,9 +75,19 @@ if __name__ == "__main__":
     force = "--all" in sys.argv
     targets = args or sorted((ROOT / "posts").glob("*.json"))
     built = []
+    failed = []
     for t in targets:
-        files = build(t, force=force or bool(args))
+        try:
+            files = build(t, force=force or bool(args))
+        except Exception as e:  # noqa: BLE001  한 게시물이 실패해도 나머지는 계속
+            import traceback
+            traceback.print_exc()
+            failed.append(Path(t).stem)
+            continue
         if files:
             built.append(Path(t).stem)
             print(f"built {Path(t).stem}: {len(files)} slides")
     (ROOT / ".built.txt").write_text("\n".join(built))
+    if failed:
+        print("실패:", ", ".join(failed))
+        sys.exit(1)

@@ -41,6 +41,10 @@ def fetch_remote(img):
         kind, idx = ("detail", img["d"]) if "d" in img else ("main", img.get("i", 0))
         urls = d[kind]
         if not urls:
+            d = product_images(int(img["product"]), refresh=True)
+            d.setdefault("detail", [])
+            urls = d[kind]
+        if not urls:
             raise RuntimeError(f"상품 {img['product']} {kind} 이미지가 없습니다")
         url = urls[int(idx) % len(urls)]
     else:
@@ -48,9 +52,16 @@ def fetch_remote(img):
     CACHE.mkdir(parents=True, exist_ok=True)
     f = CACHE / (hashlib.md5(url.encode()).hexdigest() + Path(url.split("?")[0]).suffix.lower())
     if not f.exists():
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=60) as r:
-            f.write_bytes(r.read())
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                f.write_bytes(r.read())
+        except Exception:
+            if "product" not in img or img.get("_retried"):
+                raise
+            # 쇼핑몰에서 이미지 주소가 바뀐 경우: 상품 페이지를 다시 읽고 한 번 더
+            product_images(int(img["product"]), refresh=True)
+            return fetch_remote({**img, "_retried": True})
     return f
 
 
