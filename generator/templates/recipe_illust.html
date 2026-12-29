@@ -22,7 +22,7 @@ h1{position:absolute;left:70px;top:50px;font-size:108px;font-weight:400;letter-s
 <div class="paper"></div>
 <h1>{ {{ s.title }} }</h1>
 {% if s.page %}<div class="page">{{ s.page }}</div>{% endif %}
-{% if s['items'] %}
+{% if s.get('items') %}
 <div class="st"><div class="t" style="color:#3B3332">재료 <span style="font-size:58px;color:#9a8f88">{{ s.serving }}</span></div></div>
 <div class="ing">{% for it in s['items'] %}<div class="row"><span>{{ it[0] }}</span><i></i><span>{{ it[1] }}</span></div>{% endfor %}</div>
 {% if s.note %}<div class="note">{{ s.note|rich }}</div>{% endif %}
