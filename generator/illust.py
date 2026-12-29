@@ -14,7 +14,7 @@ DEFS = """<defs>
 <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/>
 <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>
 <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="8" result="g"/>
-<feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.3 1.15" result="ga"/>
+<feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 1.38" result="ga"/>
 <feComposite in="d" in2="ga" operator="in"/>
 </filter>
 <pattern id="check" width="56" height="56" patternUnits="userSpaceOnUse">
@@ -144,7 +144,7 @@ def ttukbaegi(rx=200, stew=True, lid=False):
             f'<path d="M{-rx} 6 Q{-rx-60} 10 {-rx-50} 44 Q{-rx-10} 50 {-rx+12} 36" fill="#2F2B2B"/>'
             f'<path d="M{rx} 6 Q{rx+60} 10 {rx+50} 44 Q{rx+10} 50 {rx-12} 36" fill="#2F2B2B"/>')
     for k in range(-4, 5):
-        body += f'<path d="M{k*rx*0.2:.0f} {ry*1.0:.0f} L{k*rx*0.18:.0f} {rx*0.72:.0f}" stroke="#5a5252" stroke-width="3"/>'
+        body += f'<path d="M{k*rx*0.2:.0f} {ry*1.0:.0f} L{k*rx*0.18:.0f} {rx*(0.72-0.022*k*k):.0f}" stroke="#5a5252" stroke-width="3"/>'
     rim = f'<ellipse cx="0" cy="0" rx="{rx}" ry="{ry}" fill="#2F2B2B"/><ellipse cx="0" cy="0" rx="{rx*0.92}" ry="{ry*0.85}" fill="#3a3434"/>'
     return body + rim + inner
 
@@ -272,19 +272,31 @@ def scallion_stalk():
             '<path d="M150 -24 L260 -40" stroke="#8DBE6C" stroke-width="16"/>')
 
 
-def bomdong(r=120):
+def napa(s=1):
+    return (f'<g transform="scale({s})"><path d="M-70 14 Q-84 -30 -42 -36 Q-18 -60 14 -40 Q56 -50 70 -14 Q82 20 40 30 Q-20 44 -70 14 Z" fill="#DCE79A"/>'
+            '<path d="M-66 12 Q-10 -12 56 2 Q20 26 -66 12 Z" fill="#FFFBE6" stroke-width="4"/>'
+            '<path d="M-20 -4 L-34 -26 M10 -6 L16 -32" stroke="#A9BD62" stroke-width="4" fill="none"/></g>')
+
+
+def green(s=1, fill="#7DB34F"):
+    return (f'<g transform="scale({s})"><path d="M0 34 Q-46 20 -42 -20 Q-30 -48 -10 -40 Q4 -64 24 -40 Q50 -34 42 0 Q36 28 0 34 Z" fill="{fill}"/>'
+            '<path d="M0 30 Q-2 0 6 -30 M2 6 L-20 -12 M3 0 L26 -14" fill="none" stroke="#EAF3C8" stroke-width="6"/></g>')
+
+
+def bomdong(s=1):
+    """잎이 옆으로 퍼진 봄동 한 포기"""
     import math
-    leaves = ""
-    for k in range(7):
-        a = k * 360 / 7
-        leaves += place(f'<path d="M0 0 Q-40 -{r*0.6} 0 -{r} Q40 -{r*0.6} 0 0 Z" fill="#9CC57A"/>'
-                        f'<path d="M0 -6 L0 -{r*0.8}" stroke-width="3" stroke="#E8F3D8"/>', 0, 0, a)
-    return leaves + f'<circle r="{r*0.2}" fill="#F3EFB8"/>'
+    out = ""
+    for n, r, sc, col in [(9, 104, 1.5, "#7DB34F"), (7, 62, 1.25, "#A9CC63"), (5, 26, .9, "#E9E07C")]:
+        for k in range(n):
+            a = 2 * math.pi * (k + n * .1) / n
+            out += place(green(sc, col), f"{r*math.cos(a):.0f}", f"{r*math.sin(a):.0f}", f"{math.degrees(a)+90:.0f}")
+    return f'<g transform="scale({s})">{out}</g>'
 
 
 def leaf_pieces():
-    return "".join(place('<path d="M0 0 Q-20 -30 0 -50 Q22 -30 0 0 Z" fill="#9CC57A"/>', x, y, r)
-                   for x, y, r in [(0, 0, -20), (40, 10, 30), (80, -8, -40), (20, 40, 60), (70, 40, 10), (-30, 30, 100)])
+    return "".join(place(green(.6, c), x, y, r) for x, y, r, c in
+                   [(0, 0, -20, "#7DB34F"), (48, 14, 30, "#A9CC63"), (6, 56, 60, "#A9CC63"), (62, 66, -30, "#7DB34F"), (30, 106, 10, "#E9E07C")])
 
 
 def rice(rx=110):
@@ -346,13 +358,6 @@ SCENES = {
         place(meringue_bits(), 430, 600, 0, 1.3),
         place(small_bowl(110, "#FFF8F0"), 740, 520),
         place(meringue_bits(), 700, 500, 0, .8)),
-    "eton_4": lambda: scene(
-        place(cloth(600, 380, "checky"), 160, 400),
-        place(glass_bowl(190, [("#E04B3A", 60), ("#FFFDF6", 70), ("#F07A66", 40), ("#FFFDF6", 60)]), 470, 380),
-        place(meringue(.8), 420, 330, -10), place(meringue(.7), 520, 320, 15),
-        place(straw_quarter(), 450, 290, 20), place(straw_quarter(), 540, 300, -30),
-        place(spoon(), 740, 230, -28),
-        sparkle(250, 260), sparkle(720, 560, .7)),
     # 딸기 찹쌀떡
     "mochi_1": lambda: scene(
         place(board(520, 330), 40, 340),
@@ -369,18 +374,12 @@ SCENES = {
         place(board(560, 340), 60, 320),
         place(dough(120), 240, 520), place(dough(80), 470, 490), place(dough(80), 470, 600),
         place(spatula(), 730, 330, -20)),
-    "mochi_4": lambda: scene(
-        place(cloth(620, 360, "check"), 150, 420),
-        place(flower_plate(260, place(mochi(84, True), -95, 10) + place(mochi(84, True), 95, 10)
-                           + place(mochi(60), 0, 70)), 460, 560),
-        place(knife(), 80, 260, 8, .8),
-        sparkle(760, 260), sparkle(820, 340, .6)),
     # 배추 두부 짜글이
     "jjageuli_1": lambda: scene(
         place(board(560, 340), 40, 330),
-        place(cabbage_leaf(1), 180, 620), place(cabbage_leaf(-1), 300, 640, 10),
-        place(tofu_block(), 450, 460, 0, .8),
-        place(onion_slices(), 420, 590),
+        place(napa(1.7), 180, 450, -8), place(napa(1.7), 200, 560, 6), place(napa(1.1), 370, 610, -12),
+        place(tofu_block(), 445, 460, 0, .8),
+        place(onion_slices(), 470, 590),
         place(scallion_stalk(), 560, 220, 0, .9),
         place(knife(), 600, 640, -10, .8)),
     "jjageuli_2": lambda: scene(
@@ -394,18 +393,12 @@ SCENES = {
         place(ttukbaegi(230), 470, 440),
         steam(470, 300),
         place(spoon(), 790, 330, 25, .8)),
-    "jjageuli_4": lambda: scene(
-        place(cloth(620, 330, "checkg"), 140, 470),
-        place(ttukbaegi(210), 330, 470),
-        place(small_bowl(120, "#FFFFFF") + place(rice(80), 0, 0), 720, 540),
-        place(chopsticks(), 560, 380, -10, .8),
-        steam(330, 340)),
     # 봄동 비빔밥
     "bomdong_1": lambda: scene(
         place(board(520, 330), 50, 340),
-        place(bomdong(150), 230, 480),
-        place(leaf_pieces(), 400, 520, 0, 1.2),
-        place(knife(), 380, 300, 10, .8),
+        place(bomdong(.95), 235, 510),
+        place(leaf_pieces(), 430, 440),
+        place(knife(), 480, 190, 6, .8),
         place(mixing_bowl(120, inner="#DCEFF5"), 760, 560), drops(760, 420)),
     "bomdong_2": lambda: scene(
         place(cloth(520, 340, "check"), 360, 440),
@@ -415,12 +408,6 @@ SCENES = {
     "bomdong_3": lambda: scene(
         place(pan(190, place(fried_egg(90), 0, -10)), 330, 480),
         steam(330, 380)),
-    "bomdong_4": lambda: scene(
-        place(cloth(640, 340, "checkg"), 140, 460),
-        place(bibim_bowl(260, place(rice(150), 0, 10) + place(leaf_pieces(), -150, -20, 0, 1.1)
-                         + place(leaf_pieces(), 60, -10, 30, 1.1) + place(fried_egg(70), -10, -30)
-                         + place(gochujang_blob(), 70, -40) + sesame(-40, -60) + sesame(60, 0)), 470, 470),
-        place(spoon(), 780, 280, 25, .8)),
 }
 
 SEEDS = {
