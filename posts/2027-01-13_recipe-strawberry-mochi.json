@@ -23,7 +23,8 @@
       ],
       "image": {
         "product": 3559,
-        "d": 12
+        "d": 12,
+        "pos": "center 22%"
       },
       "mascot": "pot",
       "expr": "happy"
@@ -31,7 +32,6 @@
     {
       "type": "recipe_illust",
       "title": "딸기 찹쌀떡 레시피",
-      "page": "재료",
       "serving": "(6개)",
       "items": [
         [
