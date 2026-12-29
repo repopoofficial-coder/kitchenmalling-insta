@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 800" width="920" height="800"><defs>
+<filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+<feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="8" result="g"/>
+<feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.3 1.15" result="ga"/>
+<feComposite in="d" in2="ga" operator="in"/>
+</filter>
+<pattern id="check" width="56" height="56" patternUnits="userSpaceOnUse">
+<rect width="56" height="56" fill="#FBF3E6"/><rect width="28" height="56" fill="#F4B9A8" opacity=".55"/><rect width="56" height="28" fill="#F4B9A8" opacity=".55"/></pattern>
+<pattern id="checkg" width="56" height="56" patternUnits="userSpaceOnUse">
+<rect width="56" height="56" fill="#F6F3E8"/><rect width="28" height="56" fill="#B9CFA0" opacity=".55"/><rect width="56" height="28" fill="#B9CFA0" opacity=".55"/></pattern>
+<pattern id="checky" width="56" height="56" patternUnits="userSpaceOnUse">
+<rect width="56" height="56" fill="#FBF6E6"/><rect width="28" height="56" fill="#F3D28A" opacity=".55"/><rect width="56" height="28" fill="#F3D28A" opacity=".55"/></pattern>
+<pattern id="wood" width="120" height="40" patternUnits="userSpaceOnUse">
+<rect width="120" height="40" fill="#D9A877"/>
+<path d="M0 14 Q30 8 60 14 T120 14" stroke="#C48F5E" stroke-width="3" fill="none"/>
+<path d="M0 32 Q40 27 80 32 T160 32" stroke="#C48F5E" stroke-width="2" fill="none"/></pattern>
+</defs><g filter="url(#rough)" stroke="#3B3332" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(60 320) rotate(0) scale(1)"><path d="M0 30 Q0 2 30 0 L530 -8 Q560 -8 562 22 L568 310 Q568 340 538 342 L40 352 Q6 354 6 322 Z" fill="url(#wood)"/><circle cx="525" cy="40" r="14" fill="#FBF7F0"/></g><g transform="translate(240 520) rotate(0) scale(1)"><path d="M-120 0 Q-120 -60.0 -48.0 -57.599999999999994 Q0 -74.4 54.0 -55.2 Q120 -48.0 120 0 Q96.0 43.199999999999996 0 40.800000000000004 Q-96.0 43.199999999999996 -120 0 Z" fill="#FFFDF6"/></g><g transform="translate(470 490) rotate(0) scale(1)"><path d="M-80 0 Q-80 -40.0 -32.0 -38.4 Q0 -49.6 36.0 -36.800000000000004 Q80 -32.0 80 0 Q64.0 28.799999999999997 0 27.200000000000003 Q-64.0 28.799999999999997 -80 0 Z" fill="#FFFDF6"/></g><g transform="translate(470 600) rotate(0) scale(1)"><path d="M-80 0 Q-80 -40.0 -32.0 -38.4 Q0 -49.6 36.0 -36.800000000000004 Q80 -32.0 80 0 Q64.0 28.799999999999997 0 27.200000000000003 Q-64.0 28.799999999999997 -80 0 Z" fill="#FFFDF6"/></g><g transform="translate(730 330) rotate(-20) scale(1)"><path d="M-45 0 Q-48 -90 0 -95 Q48 -90 45 0 Q40 30 0 32 Q-40 30 -45 0 Z" fill="#F4B9A8"/><path d="M0 30 L0 260" stroke-width="16"/></g></g><g stroke="none"></g></svg>

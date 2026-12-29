@@ -10,15 +10,28 @@ h1{position:absolute;left:70px;top:50px;font-size:108px;font-weight:400;letter-s
 .ill{position:absolute;left:80px;top:470px;width:920px;height:800px}
 .ill svg{width:100%;height:100%}
 .sfx{position:absolute;font-size:84px;transform:rotate(-8deg)}
+.ing{position:absolute;left:90px;right:90px;top:310px;font-size:68px}
+.ing .row{display:flex;align-items:flex-end;gap:16px;margin-bottom:22px}
+.ing .row i{flex:1;border-bottom:5px dotted #C9BEB4;margin-bottom:22px}
+.note{position:absolute;left:90px;right:90px;bottom:150px;font-size:56px;line-height:1.3;color:#6b605a}
+.note b{font-weight:400;background:linear-gradient(transparent 60%,#FFD9C9 60%)}
+.mas{position:absolute;right:40px;bottom:250px;width:300px;height:300px}
 .handle{font-family:'Noto Sans CJK KR';color:#3B3332;bottom:40px}
 .page{position:absolute;right:70px;top:84px;font-size:56px;color:#9a8f88}
 </style></head><body>
 <div class="paper"></div>
 <h1>{ {{ s.title }} }</h1>
 {% if s.page %}<div class="page">{{ s.page }}</div>{% endif %}
+{% if s['items'] %}
+<div class="st"><div class="t" style="color:#3B3332">재료 <span style="font-size:58px;color:#9a8f88">{{ s.serving }}</span></div></div>
+<div class="ing">{% for it in s['items'] %}<div class="row"><span>{{ it[0] }}</span><i></i><span>{{ it[1] }}</span></div>{% endfor %}</div>
+{% if s.note %}<div class="note">{{ s.note|rich }}</div>{% endif %}
+{% if s.mascot %}<div class="mas">{{ mascot(s.mascot, s.expr or 'happy', 300) }}</div>{% endif %}
+{% else %}
 <div class="st"><div class="n">{{ s.n }}</div><div class="t">{{ s.step }}</div></div>
 <div class="body">{{ s.body|rich }}</div>
 <div class="ill">{{ svgfile(s.svg) }}</div>
+{% endif %}
 {% for x in s.sfx or [] %}<div class="sfx" style="left:{{x[1]}}px;top:{{x[2]}}px">{{ x[0] }}</div>{% endfor %}
 <div class="handle">@kitchen.malling</div>
 </body></html>

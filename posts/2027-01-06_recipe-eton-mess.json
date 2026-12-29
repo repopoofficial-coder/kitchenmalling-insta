@@ -30,15 +30,10 @@
       "expr": "happy"
     },
     {
-      "type": "recipe_photo",
-      "label": "SNS 화제 레시피 #1",
-      "title": "딸기 이튼 메스",
-      "chips": [
-        "5분",
-        "불 없이"
-      ],
-      "credit": "사진은 예시 이미지 · Pexels",
-      "serving": "1인분",
+      "type": "recipe_illust",
+      "title": "딸기 이튼 메스 레시피",
+      "page": "재료",
+      "serving": "(1인분)",
       "items": [
         [
           "딸기",
@@ -53,46 +48,79 @@
           "1작은술"
         ],
         [
-          "머랭쿠키",
+          "시판 머랭쿠키",
           "한 줌"
         ]
       ],
-      "steps": [
-        {
-          "text": "딸기 절반은 **4등분**,\n절반은 포크로 **대충 으깨기**",
-          "image": {
-            "url": "https://images.pexels.com/photos/31131851/pexels-photo-31131851.jpeg?auto=compress&cs=tinysrgb&w=600",
-            "pos": "center"
-          }
-        },
-        {
-          "text": "**차가운** 생크림+설탕을\n**뿔이 살짝 휘는 정도**까지 휘핑",
-          "image": {
-            "url": "https://images.pexels.com/photos/6641182/pexels-photo-6641182.jpeg?auto=compress&cs=tinysrgb&w=600",
-            "pos": "center"
-          }
-        },
-        {
-          "text": "머랭쿠키는 손으로\n**큼직하게** 부수기",
-          "image": {
-            "url": "https://images.pexels.com/photos/14976528/pexels-photo-14976528.jpeg?auto=compress&cs=tinysrgb&w=600",
-            "pos": "center"
-          }
-        },
-        {
-          "text": "그릇에 번갈아 담고\n**두세 번만** 휘휘 섞기",
-          "image": {
-            "url": "https://images.pexels.com/photos/9500884/pexels-photo-9500884.jpeg?auto=compress&cs=tinysrgb&w=600",
-            "pos": "center"
-          }
-        },
-        {
-          "text": "머랭이 눅눅해지기 전에\n**바로 먹기!**",
-          "image": {
-            "url": "https://images.pexels.com/photos/4505656/pexels-photo-4505656.jpeg?auto=compress&cs=tinysrgb&w=600",
-            "pos": "center"
-          }
-        }
+      "note": "생크림은 휘핑 직전까지 **냉장고에 차갑게!**\n새콤한 제철 딸기가 잘 어울려요"
+    },
+    {
+      "type": "recipe_illust",
+      "title": "딸기 이튼 메스 레시피",
+      "page": "1/4",
+      "n": 1,
+      "step": "딸기 손질하기",
+      "body": "딸기는 씻어서 꼭지를 떼고,\n절반은 **4등분**, 나머지 절반은 포크로 **꾹꾹 으깨요.**",
+      "svg": "assets/illust/eton_1.svg",
+      "sfx": [
+        [
+          "콕콕",
+          820,
+          560
+        ],
+        [
+          "슥슥",
+          120,
+          1110
+        ]
+      ]
+    },
+    {
+      "type": "recipe_illust",
+      "title": "딸기 이튼 메스 레시피",
+      "page": "2/4",
+      "n": 2,
+      "step": "생크림 휘핑하기",
+      "body": "차가운 생크림에 설탕을 넣고\n**뿔이 살짝 휘어질 정도**까지만 휘핑해요.",
+      "svg": "assets/illust/eton_2.svg",
+      "sfx": [
+        [
+          "휘리릭",
+          90,
+          760
+        ]
+      ]
+    },
+    {
+      "type": "recipe_illust",
+      "title": "딸기 이튼 메스 레시피",
+      "page": "3/4",
+      "n": 3,
+      "step": "머랭 부수기",
+      "body": "머랭쿠키는 손으로 **큼직큼직하게!**\n너무 곱게 부수면 바삭함이 사라져요.",
+      "svg": "assets/illust/eton_3.svg",
+      "sfx": [
+        [
+          "바삭",
+          700,
+          760
+        ]
+      ]
+    },
+    {
+      "type": "recipe_illust",
+      "title": "딸기 이튼 메스 레시피",
+      "page": "4/4",
+      "n": 4,
+      "step": "담고 휘휘 섞기",
+      "body": "그릇에 크림·머랭·딸기를 번갈아 담고\n**두세 번만** 휘휘~ 눅눅해지기 전에 **바로 먹기!**",
+      "svg": "assets/illust/eton_4.svg",
+      "sfx": [
+        [
+          "완성!",
+          110,
+          1080
+        ]
       ]
     },
     {
@@ -113,37 +141,5 @@
       }
     }
   ],
-  "caption": "SNS에서 화제가 된 5분 디저트, 딸기 이튼 메스 🍓\n\n영국 전통 디저트 '이튼 메스'를 제철 딸기로 만들어봤어요.\n크림, 머랭, 딸기를 '엉망진창'으로 섞는 게 포인트!\n\n📝 재료 (1인분)\n딸기 6~7알 / 동물성 생크림 100ml / 설탕 1작은술 / 머랭쿠키 한 줌\n\n1️⃣ 딸기 절반은 썰고 절반은 으깨기\n2️⃣ 차가운 생크림+설탕 부드럽게 휘핑\n3️⃣ 머랭 큼직하게 부수기\n4️⃣ 번갈아 담고 두세 번만 섞기\n5️⃣ 눅눅해지기 전에 바로 먹기\n\n🍽 사진 속 그릇: 마메종 블루로즈 유리 글라스 디저트볼\n📌 저장해두고 주말에 만들어보세요\n※ 레시피 장 사진은 예시 이미지(Pexels)예요\n\n#키친몰링 #키친몰링레시피 #이튼메스 #딸기디저트 #홈카페 #5분디저트 #노오븐디저트 #겨울딸기 #디저트볼 #유리그릇",
-  "credits": [
-    {
-      "slide": 2,
-      "source": "Pexels",
-      "page": "https://www.pexels.com/photo/31131851/",
-      "license": "Pexels License"
-    },
-    {
-      "slide": 2,
-      "source": "Pexels",
-      "page": "https://www.pexels.com/photo/6641182/",
-      "license": "Pexels License"
-    },
-    {
-      "slide": 2,
-      "source": "Pexels",
-      "page": "https://www.pexels.com/photo/14976528/",
-      "license": "Pexels License"
-    },
-    {
-      "slide": 2,
-      "source": "Pexels",
-      "page": "https://www.pexels.com/photo/9500884/",
-      "license": "Pexels License"
-    },
-    {
-      "slide": 2,
-      "source": "Pexels",
-      "page": "https://www.pexels.com/photo/4505656/",
-      "license": "Pexels License"
-    }
-  ]
+  "caption": "SNS에서 화제가 된 5분 디저트, 딸기 이튼 메스 🍓\n\n영국 전통 디저트 '이튼 메스'를 제철 딸기로 만들어봤어요.\n크림, 머랭, 딸기를 '엉망진창'으로 섞는 게 포인트!\n\n📝 재료 (1인분)\n딸기 6~7알 / 동물성 생크림 100ml / 설탕 1작은술 / 머랭쿠키 한 줌\n\n1️⃣ 딸기 절반은 썰고 절반은 으깨기\n2️⃣ 차가운 생크림+설탕 부드럽게 휘핑\n3️⃣ 머랭 큼직하게 부수기\n4️⃣ 번갈아 담고 두세 번만 섞기\n5️⃣ 눅눅해지기 전에 바로 먹기\n\n🍽 사진 속 그릇: 마메종 블루로즈 유리 글라스 디저트볼\n📌 저장해두고 주말에 만들어보세요\n\n#키친몰링 #키친몰링레시피 #이튼메스 #딸기디저트 #홈카페 #5분디저트 #노오븐디저트 #겨울딸기 #디저트볼 #유리그릇"
 }
