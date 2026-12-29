@@ -391,8 +391,7 @@ SCENES = {
     "jjageuli_3": lambda: scene(
         place(cloth(560, 330, "checkg"), 320, 470),
         place(ttukbaegi(230, stew=False) + '<ellipse cx="0" cy="6" rx="202" ry="55" fill="#D9573E"/>'
-              + place(napa(.75), -105, -4, -8) + place(napa(.75), 95, -8, 10) + place(napa(.75), -5, 22, 0)
-              + place(scallion(), 40, -24) + place(scallion(), -40, -20), 470, 440),
+              + place(napa(.75), -105, -4, -8) + place(napa(.75), 95, -8, 10) + place(napa(.75), -5, 22, 0), 470, 440),
         steam(470, 300),
         place(spoon(), 790, 330, 25, .8)),
     # 봄동 비빔밥
