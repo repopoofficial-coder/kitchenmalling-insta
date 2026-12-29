@@ -1,0 +1,32 @@
+{
+ "main": [
+  "https://www.kitchenmalling.com/web/product/big/202604/af5f59c7f188fa365dfbcb5c7f6fe76e.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202604/cc325fc04ef85ef83e170f1d4b3a4b80.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202604/ef0d49fb43494683e4451b3fd6cc44fc.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202604/d795b44ec2102d8c71f95dc4e6f63982.jpg"
+ ],
+ "detail": [
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6066_01.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6066_02.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6066_03.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6066_04.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6066_05.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6066_06.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6066_07.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6066_08.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6066_09.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6066_10.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6066_11.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6066_12.jpg"
+ ],
+ "info": {
+  "name": "돌담 굽 도자기 비빔기 3color 택1",
+  "price": 19000,
+  "options": [
+   "화이트",
+   "샌드",
+   "블랙"
+  ],
+  "in_stock": true
+ }
+}
