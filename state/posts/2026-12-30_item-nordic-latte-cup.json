@@ -1,5 +1,12 @@
 {
-  "status": "sent",
+  "status": "published",
   "sent_at": "2026-12-30T09:34:36.749276+09:00",
-  "message_id": 226
+  "message_id": 226,
+  "media_id": "18672709987029244",
+  "permalink": "https://www.instagram.com/p/DhkY7g4jbwx/",
+  "published_at": "2026-12-30T19:01:19.799393+09:00",
+  "reel_status": "published",
+  "reel_media_id": "17971733697237329",
+  "reel_permalink": "https://www.instagram.com/reel/DhkY84rTKW4/",
+  "reel_published_at": "2026-12-30T19:02:01.071986+09:00"
 }
