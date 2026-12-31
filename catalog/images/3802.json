@@ -1,0 +1,28 @@
+{
+ "main": [
+  "https://www.kitchenmalling.com/web/product/big/202610/d316fb143865a68330de82c9b8157a14.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202610/bc879d7f3625794cec8443e08b9652fe.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202610/f24670924a2b6865c751f96641e4e8ea.jpg"
+ ],
+ "detail": [
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6479_01.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6479_02.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6479_03.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6479_04.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6479_05.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6479_06.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6479_07.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6479_08.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6479_09.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6479_10.jpg"
+ ],
+ "info": {
+  "name": "아이다 노르딕 도자기 양손 스프볼 2color 택1",
+  "price": 9900,
+  "options": [
+   "화이트",
+   "오트밀"
+  ],
+  "in_stock": true
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "main": [
+  "https://www.kitchenmalling.com/web/product/big/202607/fa88b69613514693b94ac4e91d35efde.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202607/79619721e672ac718bee0f041519e75e.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202607/5387bdfd058333eaf88a7b54f7a8c23e.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202607/c02cc55f14ccec5762a2f878e1eb3fb6.jpg"
+ ],
+ "detail": [
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6305_01_01.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6305_01_02.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6305_01_03.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6305_01_04.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6305_01_05.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6305_01_06.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6305_01_07.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6305_01_08.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6305_01_09.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6305_01_10.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6305_01_11.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6305_01_12.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6305_01_13.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6305_02_01.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6305_02_02.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6305_02_03.jpg"
+ ],
+ "info": {
+  "name": "시라쿠스 레터링 공기 2color 택1",
+  "price": 13800,
+  "options": [
+   "그린",
+   "브라운"
+  ],
+  "in_stock": true
+ }
+}

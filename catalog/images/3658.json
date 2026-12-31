@@ -1,0 +1,32 @@
+{
+ "main": [
+  "https://www.kitchenmalling.com/web/product/big/202605/7e91b3c5d1b1e32cced63be8cc32fac7.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202605/692020b3447e474c2ce0c310772b185a.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202605/b428f159e5608437edef0231facab0ec.jpg"
+ ],
+ "detail": [
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/N/packaging_01.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6205_1_01.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6205_1_02.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6205_1_03.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6205_1_04.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6205_1_05.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6205_1_06.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6205_1_07.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6205_1_08.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6205_1_09.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6205_1_10.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6205_1_11.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6205_1_12.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6205_2_01.jpg"
+ ],
+ "info": {
+  "name": "[선물포장] 보겐 베라 304 스텐 한식 수저 4인 세트 2color",
+  "price": 87200,
+  "options": [
+   "A세트(블랙+옐로우블루+레드블루+민트그레이)",
+   "B세트(오렌지+그레이+레드+스카이)"
+  ],
+  "in_stock": true
+ }
+}

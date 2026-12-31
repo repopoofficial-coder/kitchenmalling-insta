@@ -1,0 +1,27 @@
+{
+ "main": [
+  "https://www.kitchenmalling.com/web/product/big/202610/c9dddfc9c3de983b91ef754634ed954a.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202610/291059f8e6580af4c6f677908421d3fb.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202610/389da28411c1fb58601e6959a018d937.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202610/46e2f6ad7cb996bef84c04214e39c95b.jpg"
+ ],
+ "detail": [
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6433_01.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6433_02.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6433_03.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6433_04.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6433_05.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6433_06.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6433_07.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6433_08.jpg"
+ ],
+ "info": {
+  "name": "이츠 스토닉 일본 도자기 오발 메인 접시 23cm 2color 택1",
+  "price": 29000,
+  "options": [
+   "페블",
+   "샌드"
+  ],
+  "in_stock": true
+ }
+}

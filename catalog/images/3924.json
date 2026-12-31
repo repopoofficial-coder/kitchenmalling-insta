@@ -1,0 +1,32 @@
+{
+ "main": [
+  "https://www.kitchenmalling.com/web/product/big/202612/e708b04bc92610388b5762fb50f201df.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202612/defd23f44758954c66b2013aaba5d313.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202612/55893a599b2fde0d00926bddee32d6d8.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202612/f3dfb8828f30e18edaad5aed5b3b9e7b.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202612/c6ca7c1ee77c1658d00682272c8c940c.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202612/26eb42851575d8791f007ea154732858.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202612/a490520865a65a51bf3c1d15f2466de8.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202612/616416ce97b2a122f10205bb9e261280.jpg"
+ ],
+ "detail": [
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6529_01.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6529_02.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6529_03.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6529_04.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6529_05.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6529_06.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6529_07.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6529_08.jpg"
+ ],
+ "info": {
+  "name": "이츠 컬러풀 젓가락 4인 세트 3color 택1",
+  "price": 6000,
+  "options": [
+   "파스텔세트 (핑크 아이보리 민트 블루)",
+   "포인트세트 (오렌지 라임 버터 오션데님)",
+   "모노세트 (그레이 블랙 브라운 아이보리)"
+  ],
+  "in_stock": true
+ }
+}

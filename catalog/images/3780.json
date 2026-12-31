@@ -1,0 +1,28 @@
+{
+ "main": [
+  "https://www.kitchenmalling.com/web/product/big/202609/b6ad7d8487dad5f4bba204b9c6af82a3.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202609/64a7ae0b10a5e7e97de320c6676369d3.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202609/7828488916aae3fe01b23080aaaeaaec.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202609/e98687587f7950b488eebaa7aaa5f15e.jpg"
+ ],
+ "detail": [
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6437_01.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6437_02.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6437_03.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6437_04.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6437_05.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6437_06.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6437_07.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6437_08.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6437_09.jpg"
+ ],
+ "info": {
+  "name": "에든 우드 만두 접시 2size 택1",
+  "price": 8500,
+  "options": [
+   "직사각",
+   "정사각 (+700원)"
+  ],
+  "in_stock": true
+ }
+}

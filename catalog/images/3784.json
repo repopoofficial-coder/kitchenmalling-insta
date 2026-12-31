@@ -1,0 +1,27 @@
+{
+ "main": [
+  "https://www.kitchenmalling.com/web/product/big/202609/246dfab04313294795fc5e52b90c7a59.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202609/81a7b9ed5763c2e1ac3f7d851f8bd919.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202609/f58f2af1addef4c81f10614a10366967.jpg"
+ ],
+ "detail": [
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6435_01.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6435_02.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6435_03.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6435_04.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6435_05.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6435_06.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6435_07.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6435_08.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6435_09.jpg"
+ ],
+ "info": {
+  "name": "이츠 후르츠 일본 도자기 2칸 나눔 소스볼 2color 택1",
+  "price": 16800,
+  "options": [
+   "사과",
+   "배"
+  ],
+  "in_stock": true
+ }
+}
