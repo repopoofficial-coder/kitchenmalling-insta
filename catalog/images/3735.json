@@ -1,0 +1,32 @@
+{
+ "main": [
+  "https://www.kitchenmalling.com/web/product/big/202607/fd7ffec5f8aef3afe56c955c1af94d11.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202607/1c3665f20fb9b208a2dcc0f555ad4e3b.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202607/9ebabef6843dd7f06e86f06fadcb27ea.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202607/e48209329aed1a6d84827e59eda74ffd.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202607/a2cad4afa388e93fbb6e1b4833a3a429.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202607/f60a30600e7ef4078485b465896fc89c.jpg"
+ ],
+ "detail": [
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6225_01.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6225_02.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6225_03.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6225_04.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6225_05.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6225_06.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6225_07.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6225_08.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6225_09.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6225_10.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6225_11.jpg"
+ ],
+ "info": {
+  "name": "마틴 스텐 수저받침 2type 택1",
+  "price": 4900,
+  "options": [
+   "육각",
+   "십자"
+  ],
+  "in_stock": true
+ }
+}

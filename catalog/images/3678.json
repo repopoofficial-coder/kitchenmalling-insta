@@ -1,0 +1,32 @@
+{
+ "main": [
+  "https://www.kitchenmalling.com/web/product/big/202606/e8d467c8b69af51c45d5faf6121f46ba.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202606/ffa9029822ef0e984561b538204c2a10.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202606/a77f98da8cc7fe43f9bb47cbae03d88c.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202606/48a302a9ddb523b4d3072cdb596657c6.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202606/839143c5c4f321bb99acb4345315bca4.jpg"
+ ],
+ "detail": [
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6150_01.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6150_02.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6150_03.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6150_04.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6150_05.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6150_06.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6150_07.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6150_08.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6150_09.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6150_10.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6150_11.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6150_12.jpg"
+ ],
+ "info": {
+  "name": "이츠 쿨 유리컵 벨라인 글라스 2color 택1",
+  "price": 10500,
+  "options": [
+   "네이비",
+   "오렌지"
+  ],
+  "in_stock": true
+ }
+}

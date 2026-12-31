@@ -1,0 +1,28 @@
+{
+ "main": [
+  "https://www.kitchenmalling.com/web/product/big/202610/8643a79aec0f687cae19870d0eec5fe8.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202610/6d7d3103d467ad73a09ba05fe54d0244.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202610/a6ee1fefdc7cb93f29db27b0dc43772c.jpg"
+ ],
+ "detail": [
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6475_01.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6475_02.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6475_03.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6475_04.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6475_05.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6475_06.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6475_07.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6475_08.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6475_09.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6475_10.jpg"
+ ],
+ "info": {
+  "name": "아이다 노르딕 도자기 공기 2color 택1",
+  "price": 7500,
+  "options": [
+   "화이트",
+   "오트밀"
+  ],
+  "in_stock": true
+ }
+}

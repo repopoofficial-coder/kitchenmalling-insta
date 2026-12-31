@@ -1,0 +1,28 @@
+{
+ "main": [
+  "https://www.kitchenmalling.com/web/product/big/202610/6bf5076072f62fa8aabcc8c5159977da.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202610/8121472af457351c6f720576bdc158aa.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202610/66ce4b864affd04316d44544cf7103d1.jpg"
+ ],
+ "detail": [
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6476_01.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6476_02.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6476_03.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6476_04.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6476_05.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6476_06.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6476_07.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6476_08.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6476_09.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6476_10.jpg"
+ ],
+ "info": {
+  "name": "아이다 노르딕 도자기 대접 2color 택1",
+  "price": 8700,
+  "options": [
+   "화이트",
+   "오트밀"
+  ],
+  "in_stock": true
+ }
+}

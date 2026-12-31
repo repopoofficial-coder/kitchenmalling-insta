@@ -1,0 +1,32 @@
+{
+ "main": [
+  "https://www.kitchenmalling.com/web/product/big/202609/339eebc5b73296785515a36cfcd43954.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202609/5abc720b94c302fe04018a2fc56821fe.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202609/230b40bb3cd131932186d832679a1089.jpg"
+ ],
+ "detail": [
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6303_01.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6303_02.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6303_03.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6303_04.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6303_05.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6303_06.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6303_07.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6303_08.jpg"
+ ],
+ "info": {
+  "name": "모코 파스텔 스텐 원타공 미니 뒤집개 8color",
+  "price": 6500,
+  "options": [
+   "핑크",
+   "민트",
+   "옐로우",
+   "퍼플",
+   "화이트",
+   "연그레이",
+   "딥그레이",
+   "블랙"
+  ],
+  "in_stock": true
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "main": [
+  "https://www.kitchenmalling.com/web/product/big/202607/c4a01bf765a82a858af53b72e5c9a1ed.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202607/69559c9c0356e6cb071fbcd5d035310b.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202607/61e9f5cc03e0eafce7cecce49fff6eac.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202607/92502b20752f903568efe01c99a236ef.jpg",
+  "https://www.kitchenmalling.com/web/product/extra/big/202607/5da9c6c451fe5b4c6e72550168a08163.jpg"
+ ],
+ "detail": [
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6213_01.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6213_02.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6213_03.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6213_04.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6213_05.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6213_06.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6213_07.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6213_08.jpg",
+  "https://kitchenmalling.openhost.cafe24.com/kitchenm/A/A6213_09.jpg"
+ ],
+ "info": {
+  "name": "파인 도자기 머그컵 270ml 2color 택1",
+  "price": 7300,
+  "options": [
+   "그레인",
+   "밀스톤"
+  ],
+  "in_stock": true
+ }
+}
