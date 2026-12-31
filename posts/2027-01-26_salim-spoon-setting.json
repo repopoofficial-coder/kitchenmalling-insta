@@ -1,0 +1,83 @@
+{
+  "id": "2027-01-26_salim-spoon-setting",
+  "series": "살림 백서",
+  "category": "사용법",
+  "products": [
+    {
+      "name": "아이다 노르딕 한식 수저 세트",
+      "url": "https://www.kitchenmalling.com/product/detail.html?product_no=3846"
+    },
+    {
+      "name": "마틴 스텐 수저받침",
+      "url": "https://www.kitchenmalling.com/product/detail.html?product_no=3735"
+    },
+    {
+      "name": "아이다 노르딕 도자기 공기",
+      "url": "https://www.kitchenmalling.com/product/detail.html?product_no=3798"
+    }
+  ],
+  "slides": [
+    {
+      "type": "cover",
+      "label": "요리 초보의 살림 백서 #27",
+      "mascot": "board",
+      "expr": "happy",
+      "sub": "설날 손님상 차리기 전에\n수저 놓는 법 한 번에 정리",
+      "head": "숟가락이 왼쪽?\n젓가락이 오른쪽?"
+    },
+    {
+      "type": "problem",
+      "mascot": "board",
+      "expr": "shock",
+      "title": "손님상 차리다가\n수저 위치 헷갈리셨나요?",
+      "body": "밥은 왼쪽인지 오른쪽인지,\n숟가락이랑 젓가락은 어느 쪽에 놓는지... 😂\n**기본 상차림 순서만 알면 쉬워요**\n\n**수저 놓는 법 3가지**\n**지금 바로 알려드릴게요!**"
+    },
+    {
+      "type": "point",
+      "num": 1,
+      "title": "밥은 왼쪽, 국은 오른쪽",
+      "image": {
+        "product": 3798,
+        "i": 1
+      },
+      "body": "앉는 사람 기준으로 **밥은 왼쪽, 국은 오른쪽**\n반찬은 그 뒤로 놓고\n**찌개·전골은 가운데**에 두면 돼요 👍"
+    },
+    {
+      "type": "point",
+      "num": 2,
+      "title": "수저는 국 옆 오른쪽",
+      "image": {
+        "product": 3846,
+        "i": 4
+      },
+      "body": "수저는 **국그릇 오른쪽**에 놓아요\n**숟가락이 안쪽, 젓가락이 바깥쪽**\n가지런히 나란히 두면 깔끔해 보여요 ✨"
+    },
+    {
+      "type": "point",
+      "num": 3,
+      "title": "수저받침으로 깔끔하게",
+      "image": {
+        "product": 3735,
+        "i": 0
+      },
+      "body": "수저 끝이 **상에 직접 닿지 않게** 받침을 쓰면\n위생적이고 식탁도 정돈돼 보여요\n손님 수보다 **1~2벌 여유 있게** 준비하기!"
+    },
+    {
+      "type": "closing",
+      "mascot": "board",
+      "expr": "cool",
+      "say": "손님상 준비\n끝 ✨",
+      "title": "기본만 지켜도\n정갈한 상차림",
+      "body": "밥 왼쪽·국 오른쪽, 수저는 국 오른쪽에\n**숟가락 안쪽·젓가락 바깥쪽**만 기억하세요\n다가오는 설, 즐겁게 상 차려봐요 😎"
+    },
+    {
+      "type": "cta",
+      "image": {
+        "src": "../assets/cta_ocean.png"
+      }
+    }
+  ],
+  "caption": "설날 손님상 차리기 전에 🥢 수저 놓는 법 한 번에 정리\n\n✔️ 1. 앉는 사람 기준 밥은 왼쪽, 국은 오른쪽, 찌개는 가운데\n✔️ 2. 수저는 국그릇 오른쪽에, 숟가락 안쪽 · 젓가락 바깥쪽\n✔️ 3. 수저받침으로 깔끔하게, 손님 수 + 1~2벌 여유 있게\n\n📌 저장해두고 손님상 차리는 날 꺼내보세요\n📷 사진 속 제품: 아이다 노르딕 한식 수저 세트 · 마틴 스텐 수저받침 · 아이다 노르딕 공기\n\n#키친몰링 #요리초보의살림백서 #상차림 #수저놓는법 #설날 #명절상차림 #손님상 #수저받침 #살림꿀팁",
+  "publish_at": "2027-01-26T19:00:00+09:00",
+  "draft": false
+}

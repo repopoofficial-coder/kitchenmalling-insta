@@ -1,0 +1,83 @@
+{
+  "id": "2027-01-21_salim-dishwashing-order",
+  "series": "살림 백서",
+  "category": "꿀팁",
+  "products": [
+    {
+      "name": "한일 발렌 통 5중 스테인레스 냄비",
+      "url": "https://www.kitchenmalling.com/product/detail.html?product_no=3685"
+    },
+    {
+      "name": "이츠 쿨 유리컵 벨라인 글라스",
+      "url": "https://www.kitchenmalling.com/product/detail.html?product_no=3678"
+    },
+    {
+      "name": "아이다 노르딕 도자기 공기",
+      "url": "https://www.kitchenmalling.com/product/detail.html?product_no=3798"
+    }
+  ],
+  "slides": [
+    {
+      "type": "cover",
+      "label": "요리 초보의 살림 백서 #25",
+      "mascot": "pan",
+      "expr": "happy",
+      "sub": "설거지 시간 반으로!\n순서만 바꿔도 달라져요",
+      "head": "설거지물이 금방\n기름 범벅이 되는 이유"
+    },
+    {
+      "type": "problem",
+      "mascot": "pan",
+      "expr": "cry",
+      "title": "설거지할수록\n그릇이 더 미끌거리나요?",
+      "body": "기름진 팬부터 씻었더니 수세미가 기름 범벅,\n그 수세미로 컵을 닦으니 컵까지 미끌미끌... 😭\n**설거지는 순서가 반이에요**\n\n**설거지 순서 3단계**\n**지금 바로 알려드릴게요!**"
+    },
+    {
+      "type": "point",
+      "num": 1,
+      "title": "기름기 먼저 닦아내기",
+      "image": {
+        "product": 3685,
+        "i": 4
+      },
+      "body": "기름진 팬·그릇은 **키친타월로 먼저 닦아내요**\n세제도 덜 들고 **배수구도 덜 막혀요**\n눌어붙은 건 미지근한 물에 잠시 불려두기 ✨"
+    },
+    {
+      "type": "point",
+      "num": 2,
+      "title": "깨끗한 것부터!",
+      "image": {
+        "product": 3678,
+        "i": 4
+      },
+      "body": "**유리컵 → 수저 → 밥그릇·접시 → 냄비·팬** 순서\n기름기 적은 것부터 씻어야\n수세미와 설거지물이 오래 깨끗해요 👍"
+    },
+    {
+      "type": "point",
+      "num": 3,
+      "title": "세워서 물기 빼기",
+      "image": {
+        "product": 3798,
+        "i": 2
+      },
+      "body": "다 씻은 그릇은 **겹쳐 쌓지 말고 세워서**\n물기가 잘 빠지게 말려주세요\n젖은 채 포개두면 **냄새의 원인**이 돼요"
+    },
+    {
+      "type": "closing",
+      "mascot": "pan",
+      "expr": "cool",
+      "say": "설거지도\n요령껏 ✨",
+      "title": "순서만 바꿔도\n설거지가 빨라져요",
+      "body": "기름 닦기 → 깨끗한 것부터 → 세워서 건조\n**세제도 물도 시간도 아끼는** 설거지 공식이에요\n명절 대량 설거지 때 특히 효과 만점! 😎"
+    },
+    {
+      "type": "cta",
+      "image": {
+        "src": "../assets/cta_ocean.png"
+      }
+    }
+  ],
+  "caption": "설거지 시간 반으로! 🧽 순서만 바꿔도 달라져요\n\n✔️ 1. 기름진 팬·그릇은 키친타월로 먼저 닦아내기\n✔️ 2. 유리컵 → 수저 → 밥그릇·접시 → 냄비·팬 순서로\n✔️ 3. 다 씻은 그릇은 겹치지 말고 세워서 물기 빼기\n\n📌 저장해두고 명절 설거지 때 꺼내보세요\n📷 사진 속 제품: 한일 발렌 통5중 냄비 · 이츠 쿨 벨라인 글라스 · 아이다 노르딕 공기\n\n#키친몰링 #요리초보의살림백서 #설거지 #설거지꿀팁 #설거지순서 #살림꿀팁 #주방꿀팁 #명절준비 #자취꿀팁",
+  "publish_at": "2027-01-21T19:00:00+09:00",
+  "draft": false
+}

@@ -1,0 +1,98 @@
+{
+  "id": "2027-01-31_best3-january",
+  "series": "N월의 유용한 키친몰링",
+  "category": "월간 베스트3",
+  "publish_at": "2027-01-31T19:00:00+09:00",
+  "products": [
+    {
+      "name": "데이지 블랑 도자기 1인 식기세트 A 5p",
+      "url": "https://www.kitchenmalling.com/product/detail.html?product_no=3789"
+    },
+    {
+      "name": "BSW 핵사곤 통3중 프라이팬",
+      "url": "https://www.kitchenmalling.com/product/detail.html?product_no=3744"
+    },
+    {
+      "name": "시라쿠스 레터링 면기",
+      "url": "https://www.kitchenmalling.com/product/detail.html?product_no=3731"
+    }
+  ],
+  "slides": [
+    {
+      "type": "month_cover",
+      "month": 1,
+      "image": {
+        "product": 3789,
+        "i": 2
+      },
+      "sub": "이번 달 가장 추천하고 싶은\n에디터's pick 3가지",
+      "tags": [
+        "새해살림",
+        "명절준비",
+        "떡국그릇"
+      ]
+    },
+    {
+      "type": "month_item",
+      "num": 1,
+      "price": "15,500원",
+      "name": "데이지 블랑\n1인 식기세트 A",
+      "image": {
+        "product": 3789,
+        "i": 0
+      },
+      "image2": {
+        "product": 3789,
+        "i": 1
+      },
+      "body": "공기 · 대접 · 꽃 탕기 3개, **5피스로 한 상 완성**\n새해 독립·자취 시작하는 분께 딱이에요 🍚\n식기세척기·전자레인지·오븐까지 OK"
+    },
+    {
+      "type": "month_item",
+      "num": 2,
+      "price": "53,000원~",
+      "name": "BSW 핵사곤\n통3중 프라이팬",
+      "image": {
+        "product": 3744,
+        "i": 0
+      },
+      "image2": {
+        "product": 3744,
+        "i": 2
+      },
+      "body": "육각 **HEXAGON 공법**으로 음식이 잘 타지 않아요\n**인덕션·가스** 모두 사용 가능한 통3중\n설 명절 **전 부치기** 전에 준비해두세요 ✨"
+    },
+    {
+      "type": "month_item",
+      "num": 3,
+      "price": "25,200원",
+      "name": "시라쿠스\n레터링 면기",
+      "image": {
+        "product": 3731,
+        "i": 0
+      },
+      "image2": {
+        "product": 3731,
+        "i": 2
+      },
+      "body": "음각기법으로 새긴 **입체 레터링**이 포인트\n설날 **떡국 한 그릇**도 카페처럼 🍜\n전자레인지·식기세척기 사용 가능"
+    },
+    {
+      "type": "month_close",
+      "image": {
+        "product": 3876,
+        "i": 1
+      },
+      "title": "월간 키친몰링을\n마치며",
+      "body": "새해 첫 에디터's pick, 마음에 드셨나요?\n소개해드린 제품은 **프로필 링크**에서 만나보실 수 있어요\n\n다가오는 설, 따뜻하게 보내세요 🤗"
+    },
+    {
+      "type": "cta",
+      "image": {
+        "src": "../assets/cta_ocean.png"
+      }
+    }
+  ],
+  "caption": "1월의 유용한 키친몰링 🌅\n새해 첫 달, 에디터가 가장 추천하고 싶은 3가지!\n\n01 데이지 블랑 1인 식기세트 A\n02 BSW 핵사곤 통3중 프라이팬\n03 시라쿠스 레터링 면기\n\n🛒 프로필 링크 > 키친몰링에서 만나보세요\n\n#키친몰링 #월간키친몰링 #에디터픽 #주방용품추천 #새해살림 #1인식기세트 #프라이팬 #떡국그릇",
+  "draft": false
+}

@@ -1,0 +1,107 @@
+{
+  "id": "2027-01-14_formula-pot",
+  "series": "그릇 구매 공식",
+  "category": "고르는 법",
+  "products": [
+    {
+      "name": "베쎄머 오리진 인덕션 316 스텐 통5중 편수냄비 16cm",
+      "url": "https://www.kitchenmalling.com/product/detail.html?product_no=3375"
+    },
+    {
+      "name": "베쎄머 오리진 인덕션 316 스텐 통5중 양수냄비 24cm",
+      "url": "https://www.kitchenmalling.com/product/detail.html?product_no=3377"
+    },
+    {
+      "name": "베쎄머 오리진 인덕션 316 스텐 통5중 전골냄비 24cm",
+      "url": "https://www.kitchenmalling.com/product/detail.html?product_no=3381"
+    },
+    {
+      "name": "한일 발렌 통 5중 스테인레스 냄비",
+      "url": "https://www.kitchenmalling.com/product/detail.html?product_no=3685"
+    },
+    {
+      "name": "멜 인덕션 법랑 전골 냄비 21cm",
+      "url": "https://www.kitchenmalling.com/product/detail.html?product_no=3331"
+    }
+  ],
+  "slides": [
+    {
+      "type": "formula_cover",
+      "image": {
+        "product": 3375,
+        "i": 3
+      },
+      "l1": "첫 냄비를",
+      "l2": "고민하는",
+      "l3": "여러분에게",
+      "sub": "편수? 양수? 몇 cm? 냄비는 뭘 사야 할까?\n키친몰링의 주관적 그릇구매공식 vol.5"
+    },
+    {
+      "type": "formula_title",
+      "title": "그릇 구매 공식 vol.5",
+      "sub": "사이즈, 화구, 모양. 냄비 고를 땐 이것만!",
+      "question": "냄비, 뭐부터 사야 해?",
+      "body": "새해에 독립하는 분들이 제일 많이 묻는 질문이에요\n\n'냄비는 몇 cm짜리를 사야 하지?'\n\n딱 3가지만 체크하면 돼요!\n에디터의 경험을 바탕으로 정리했습니다."
+    },
+    {
+      "type": "formula_q",
+      "num": 1,
+      "title": "몇 명이 먹어요?",
+      "image": {
+        "product": 3375,
+        "i": 1
+      },
+      "image2": {
+        "product": 3685,
+        "i": 4
+      },
+      "body": "1~2인 라면·소스는 **16~18cm**\n2~3인 국·찌개는 **20cm 안팎**\n4인 이상이나 전골은 **24cm 이상**이 넉넉해요\n\n__첫 냄비는 18~20cm 하나면 든든!__"
+    },
+    {
+      "type": "formula_q",
+      "num": 2,
+      "title": "우리 집 화구는?",
+      "image": {
+        "product": 3381,
+        "i": 1
+      },
+      "image2": {
+        "product": 3331,
+        "i": 0
+      },
+      "body": "**인덕션**이라면 상품 설명의 **IH·인덕션 사용 가능** 표시 확인!\n바닥에 **자석이 붙는지**로도 알 수 있어요\n가스레인지만 쓴다면 선택지가 더 넓어요\n\n__이사 계획 있다면 겸용이 마음 편해요__"
+    },
+    {
+      "type": "formula_q",
+      "num": 3,
+      "title": "무슨 요리 해요?",
+      "image": {
+        "product": 3375,
+        "i": 0
+      },
+      "image2": {
+        "product": 3381,
+        "i": 0
+      },
+      "body": "손잡이 하나 **편수**는 라면·소스·데우기\n손잡이 둘 **양수**는 국·찌개·삶기\n넓고 낮은 **전골**은 식탁에 바로 올리기 좋아요\n\n__편수 1 + 양수 1 조합이면 대부분 OK__"
+    },
+    {
+      "type": "formula_end",
+      "image": {
+        "product": 3685,
+        "i": 0
+      },
+      "title": "축하합니다!\n냄비 고르기 끝났어요",
+      "body": "처음부터 세트로 다 살 필요는 없어요\n**자주 하는 요리에 맞는 냄비 하나**부터 시작해보세요 😊\n\n다음에는 또 다른 그릇 고민으로 찾아뵐게요!"
+    },
+    {
+      "type": "cta",
+      "image": {
+        "src": "../assets/cta_ocean.png"
+      }
+    }
+  ],
+  "caption": "첫 냄비, 뭐부터 사야 할까? 🍲\n키친몰링의 주관적 그릇 구매 공식 vol.5\n\n1️⃣ 몇 명이 먹어요? → 1~2인 16~18cm / 2~3인 20cm 안팎 / 4인 이상·전골 24cm 이상\n2️⃣ 우리 집 화구는? → 인덕션이면 IH 표시·자석 확인\n3️⃣ 무슨 요리 해요? → 라면·소스는 편수, 국·찌개는 양수, 식탁엔 전골\n\n📌 저장해두고 냄비 살 때 꺼내보세요\n📷 사진 속 냄비: 베쎄머 오리진 편수·양수·전골냄비 · 한일 발렌 통5중 냄비 · 멜 인덕션 법랑 전골 냄비\n\n#키친몰링 #그릇구매공식 #냄비추천 #냄비고르기 #자취냄비 #인덕션냄비 #스텐냄비 #편수냄비 #신혼살림",
+  "publish_at": "2027-01-14T19:00:00+09:00",
+  "draft": false
+}
