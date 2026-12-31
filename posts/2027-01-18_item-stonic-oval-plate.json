@@ -33,7 +33,7 @@
       "type": "product_photo",
       "image": {
         "product": 3794,
-        "d": 4
+        "d": 6
       },
       "text": "반듯하지 않은 **비정형 오발** 라인\n빵, 과일, 간식 담기 딱 좋아요"
     },
@@ -41,7 +41,8 @@
       "type": "product_photo",
       "image": {
         "product": 3794,
-        "d": 6
+        "i": 0,
+        "pos": "center 75%"
       },
       "text": "**일본산 도자기**\n식기세척기·전자레인지 사용 가능해요 👍"
     },
